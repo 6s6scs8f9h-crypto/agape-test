@@ -22,7 +22,7 @@ const Q = new URLSearchParams(location.search);
 const LANG = Q.get('lang') === 'fr' ? 'fr' : 'en';
 const W = +(Q.get('w') || 1920), H = +(Q.get('h') || 1080);
 const PORTRAIT = H > W;
-const DURATION = 15;
+const DURATION = 13.6;
 const cv = document.getElementById('c');
 cv.width = W; cv.height = H;
 const ctx = cv.getContext('2d');
@@ -104,7 +104,7 @@ function drawBackground(t, mapAlpha) {
   // corridors
   const P = k => [cam.ox + C[k][0] * cam.s, cam.oy + C[k][1] * cam.s];
   arcs.forEach(([a, b], i) => {
-    const st = 1.2 + i * .28, k = easeOut(prog(t, st, st + 1.6));
+    const st = .2 + i * .2, k = easeOut(prog(t, st, st + 1.3));
     if (k <= 0) return;
     const [x1, y1] = P(a), [x2, y2] = P(b);
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * .28;
@@ -141,10 +141,10 @@ function drawLogo(t0, t, cx, cy, w, opts = {}) {
   const s = w / 1115;
   ctx.save(); ctx.globalAlpha = alpha;
   ctx.translate(cx - (90 + 1115 / 2) * s, cy - (280 + 725 / 2) * s); ctx.scale(s, s);
-  const kDraw = animate ? ease(prog(t, t0, t0 + 1.4)) : 1;
-  const kFill = animate ? prog(t, t0 + 1.0, t0 + 1.8) : 1;
-  const k3 = animate ? easeOut(prog(t, t0 + 1.6, t0 + 2.4)) : 1;
-  const kT = animate ? prog(t, t0 + 2.4, t0 + 3.2) : 1;
+  const kDraw = animate ? ease(prog(t, t0, t0 + .8)) : 1;
+  const kFill = animate ? prog(t, t0 + .45, t0 + 1.0) : 1;
+  const k3 = animate ? easeOut(prog(t, t0 + .75, t0 + 1.3)) : 1;
+  const kT = animate ? prog(t, t0 + 1.15, t0 + 1.7) : 1;
   // chevron outline draw
   if (kFill < 1) {
     ctx.setLineDash([4200 * kDraw, 5000]); ctx.lineWidth = 6; ctx.strokeStyle = BLUE_L; ctx.stroke(chev); ctx.setLineDash([]);
@@ -154,7 +154,7 @@ function drawLogo(t0, t, cx, cy, w, opts = {}) {
   ctx.globalAlpha = alpha * k3;
   const lift = (1 - k3) * 40;
   const g = ctx.createLinearGradient(430, 660, 640, 920);
-  const sh = animate ? clamp((t - t0 - 2.4) / 1.2, 0, 1) : 1;  // sheen sweep
+  const sh = animate ? clamp((t - t0 - 1.2) / 1.0, 0, 1) : 1;  // sheen sweep
   g.addColorStop(0, '#F2F4F7'); g.addColorStop(clamp(sh * .9), '#AEB4BC'); g.addColorStop(clamp(sh * .9 + .08), '#FFFFFF'); g.addColorStop(1, '#8D949D');
   ctx.save(); ctx.translate(D.logo.three.x, D.logo.three.y + lift); ctx.scale(D.logo.three.s, D.logo.three.s); ctx.fillStyle = g;
   ctx.setTransform(ctx.getTransform()); ctx.fill(p3); ctx.restore();
@@ -181,23 +181,26 @@ function wrap(str, size, weight, maxW) {
   if (cur) lines.push(cur); return lines;
 }
 
-function renderFrame(t) {
+function renderFrame(tt) {
+  const t = tt;
   // map is bright during intro, dims while text scenes play
-  const mapAlpha = 1 - (PORTRAIT ? .62 : .45) * prog(t, 5.6, 6.4) + .25 * prog(t, 13.2, 14.2);
+  const mapAlpha = 1 - (PORTRAIT ? .62 : .45) * prog(t, 4.2, 5.0) + .25 * prog(t, 11.8, 12.8);
   drawBackground(t, mapAlpha);
 
   // Scene 1: logo reveal + tagline (0.3 to 6.2)
   const logoW1 = PORTRAIT ? W * .7 : 620 * U;
-  if (t < 6.4) {
-    const out = ease(prog(t, 5.5, 6.3));
+  if (t < 5.0) {
+    const out = ease(prog(t, 4.1, 4.9));
     const cy = lerp(H * (PORTRAIT ? .42 : .43), H * .12, out);
-    drawLogo(.3, t, W / 2, cy, lerp(logoW1, 220 * U, out), { alpha: 1 - out });
-    const ka = prog(t, 3.6, 4.4) * (1 - prog(t, 5.2, 5.7));
+    drawLogo(0, t, W / 2, cy, lerp(logoW1, 220 * U, out), { alpha: 1 - out });
+    const ka = prog(t, 1.7, 2.3) * (1 - prog(t, 3.8, 4.3));
     const tl = PORTRAIT ? wrap(T.tagline, 40 * U, 300, W * .8) : [T.tagline];
-    tl.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .62 : .78) + i * 54 * U + (1 - easeOut(prog(t, 3.6, 4.4))) * 20 * U,
+    tl.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .62 : .78) + i * 54 * U + (1 - easeOut(prog(t, 1.7, 2.3))) * 20 * U,
       { size: (PORTRAIT ? 40 : 36) * U, weight: 300, alpha: ka, spacing: 1 }));
   }
 
+  // Scenes 2 to 4 keep their original timings, shifted 1.4 s earlier
+  { const t = tt + 1.4;
   // Scene 2: core businesses (6.2 to 11.4)
   if (t > 6.1 && t < 11.6) {
     const fo = 1 - prog(t, 10.9, 11.4);
@@ -238,6 +241,7 @@ function renderFrame(t) {
     lines.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .6 : .74) + i * 54 * U, { size: (PORTRAIT ? 40 : 38) * U, weight: 300, alpha: prog(t, 13.7, 14.4), spacing: 1 }));
     text(PORTRAIT ? T.tagline.split('. ')[0] + '.' : T.tagline, W / 2, H * (PORTRAIT ? .6 : .74) + (lines.length * 54 + 20) * U,
       { size: 22 * U, weight: 500, color: BLUE_L, spacing: 3 * U, alpha: prog(t, 14.0, 14.6), maxW: W * .9 });
+  }
   }
 }
 

@@ -11,8 +11,8 @@ const OUT = path.join(__dirname, '..', 'assets', 'video');
 const versions = [
   { lang: 'en', w: 1920, h: 1080, name: 'welcome-en' },
   { lang: 'fr', w: 1920, h: 1080, name: 'welcome-fr' },
-  { lang: 'en', w: 1080, h: 1920, name: 'welcome-en-portrait' },
-  { lang: 'fr', w: 1080, h: 1920, name: 'welcome-fr-portrait' },
+  { lang: 'en', w: 720, h: 1280, name: 'welcome-en-portrait' },
+  { lang: 'fr', w: 720, h: 1280, name: 'welcome-fr-portrait' },
 ];
 
 (async () => {
@@ -34,7 +34,7 @@ const versions = [
     }
     const dur = await page.evaluate(() => window.DURATION);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '24', '-movflags', '+faststart', '-an',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '26', '-movflags', '+faststart', '-an',
       path.join(OUT, v.name + '.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
     const frames = Math.round(dur * FPS) + FPS; // hold the last second
     for (let f = 0; f < frames; f++) {
@@ -44,7 +44,10 @@ const versions = [
     }
     ff.stdin.end();
     await new Promise(r => ff.on('close', r));
-    // poster = final frame
+    // start image = first frame (shown while the film loads)
+    await page.evaluate(() => window.renderFrame(0));
+    await canvas.screenshot({ path: path.join(OUT, v.name + '-start.jpg'), type: 'jpeg', quality: 80 });
+    // poster = final frame (used when motion is reduced)
     await page.evaluate(t => window.renderFrame(t), dur);
     await canvas.screenshot({ path: path.join(OUT, v.name + '-poster.jpg'), type: 'jpeg', quality: 85 });
     console.log('rendered', v.name);

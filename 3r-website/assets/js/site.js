@@ -79,13 +79,13 @@
     var btnPlay = document.getElementById('film-play'), btnReplay = document.getElementById('film-replay');
     var bar = hero.querySelector('.hero__progress');
 
-    var ext = video.canPlayType('video/mp4; codecs="avc1.64002A"') ? '.mp4' : '.webm';
-    var current = '';
+    var ext = video.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
+    var current = video.dataset.current || '';   // already chosen by the inline script in index.html
     function load(autoplay) {
       var src = base + '-' + html.lang + (portrait.matches ? '-portrait' : '');
       if (src === current) return;
       current = src;
-      video.poster = src + '-poster.jpg';
+      video.poster = src + (reduced ? '-poster.jpg' : '-start.jpg');
       video.src = src + ext;
       hero.classList.remove('is-ended');
       if (autoplay && !reduced) { var p = video.play(); if (p && p.catch) p.catch(function () { setState(); }); }
@@ -108,6 +108,8 @@
     document.addEventListener('langchange', function () { load(true); });
     if (portrait.addEventListener) portrait.addEventListener('change', function () { load(!video.paused); });
     load(true);
+    if (reduced) hero.classList.add('is-ended');
+    setState();
     // pause when off screen to save battery
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting && !video.paused) video.pause();

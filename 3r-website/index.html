@@ -50,10 +50,24 @@
 
 <!-- ================= HERO: WELCOME FILM ================= -->
 <section class="hero" id="top" aria-label="Welcome film">
-  <video id="welcome" data-base="assets/video/welcome" muted playsinline preload="auto" poster="assets/video/welcome-en-poster.jpg">
-    <source src="assets/video/welcome-en.mp4" type="video/mp4">
-    <source src="assets/video/welcome-en.webm" type="video/webm">
-  </video>
+  <video id="welcome" data-base="assets/video/welcome" muted playsinline preload="auto"></video>
+  <script>
+    /* Pick the right film (language, screen shape, format) at once, so only one file is downloaded. */
+    (function () {
+      var v = document.getElementById('welcome'), l = 'en';
+      try {
+        var q = new URLSearchParams(location.search).get('lang'), st = localStorage.getItem('3r-lang');
+        l = (q === 'en' || q === 'fr') ? q : (st === 'en' || st === 'fr') ? st : ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      } catch (e) {}
+      var src = v.dataset.base + '-' + l + (matchMedia('(max-aspect-ratio: 4/5)').matches ? '-portrait' : '');
+      var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      v.poster = src + (reduced ? '-poster.jpg' : '-start.jpg');
+      v.dataset.current = src;
+      if (!reduced) v.autoplay = true;
+      v.src = src + (v.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm');
+    })();
+  </script>
+  <noscript><img class="hero__poster" src="assets/video/welcome-en-poster.jpg" alt=""></noscript>
   <div class="hero__shade"></div>
   <div class="hero__bar">
     <div class="hero__cta">
