@@ -395,3 +395,9 @@ html, body{overflow-x:clip}
 .hdr__logo{transition:opacity .6s var(--ease)}
 html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-events:none}
 @media (max-width:480px){.hero__cta .btn--ghost{display:none}}
+
+/* pillar icons */
+.pillar__top{display:flex;align-items:flex-start;justify-content:space-between}
+.pillar__icon{width:60px;height:60px;color:#fff;opacity:.92}
+.pillar:nth-child(1) .pillar__icon,.pillar:nth-child(3) .pillar__icon{color:var(--blue-400)}
+.pillar h3{margin-top:34px}
