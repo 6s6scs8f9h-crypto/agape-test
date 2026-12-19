@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  3R welcome film, frame renderer.
+  Open with ?lang=en|fr&w=1920&h=1080 to preview (plays in real time).
+  render.js drives window.renderFrame(t) frame by frame and encodes MP4s with ffmpeg.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Montserrat;src:url(../assets/fonts/montserrat-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;src:url(../assets/fonts/montserrat-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+0152-0153,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;background:#061325;overflow:hidden}
+canvas{display:block}
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const Q = new URLSearchParams(location.search);
+const LANG = Q.get('lang') === 'fr' ? 'fr' : 'en';
+const W = +(Q.get('w') || 1920), H = +(Q.get('h') || 1080);
+const PORTRAIT = H > W;
+const DURATION = 15;
+const cv = document.getElementById('c');
+cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+
+const T = {
+  en: {
+    tagline: 'Anchored in Africa and the Indian Ocean. Connecting the world.',
+    label: 'OUR CORE BUSINESSES',
+    items: [
+      ['Geoeconomic Architecture', 'Geoeconomic intelligence', 'Market entry and positioning'],
+      ['Capital Facilitation', 'Origination and structuring', 'Capital introduction'],
+      ['Strategic Operation', 'Public relations and public affairs', 'Advocacy, partnership and execution'],
+      ['Advisory & Accompaniment', 'Public policy, strategy and performance', 'MEAL, innovation and leadership'],
+    ],
+    principles: 'Rigorous  ·  Responsible  ·  Respectful',
+    closing: 'A merchant house for Africa and the Indian Ocean',
+  },
+  fr: {
+    tagline: 'Ancrés en Afrique et dans l\u2019océan Indien. Connectés au monde.',
+    label: 'NOS MÉTIERS',
+    items: [
+      ['Architecture géoéconomique', 'Intelligence géoéconomique', 'Entrée et positionnement sur les marchés'],
+      ['Facilitation de capital', 'Origination et structuration', 'Introduction de capitaux'],
+      ['Opérations stratégiques', 'Relations et affaires publiques', 'Plaidoyer, partenariat et exécution'],
+      ['Conseil & accompagnement', 'Politiques publiques, stratégie et performance', 'SERA, innovation et leadership'],
+    ],
+    principles: 'Rigueur  ·  Responsabilité  ·  Respect',
+    closing: 'Une maison marchande pour l\u2019Afrique et l\u2019océan Indien',
+  }
+}[LANG];
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const BLUE = '#0459C8', BLUE_L = '#3D86F0', SILVER = '#C9CED6';
+const U = Math.min(W, H) / 1080;          // layout unit
+
+// ---------- static data ----------
+const D = window.DATA;
+const chev = new Path2D(D.logo.chev);
+const p3 = new Path2D(D.logo.three.d), pR = new Path2D(D.logo.r.d), pT = new Path2D(D.logo.tag.d);
+const M = D.map;
+const C = M.cities;
+const hubs = ['antananarivo', 'johannesburg', 'dakar', 'portlouis'];
+const arcs = [
+  ['antananarivo', 'geneva'], ['antananarivo', 'dubai'], ['antananarivo', 'singapore'], ['antananarivo', 'paris'],
+  ['johannesburg', 'london'], ['johannesburg', 'mumbai'], ['dakar', 'newyork'], ['dakar', 'frankfurt'],
+  ['portlouis', 'dubai'], ['johannesburg', 'saopaulo'], ['portlouis', 'mumbai'],
+];
+
+// Map camera: start on the world, ease towards Africa & the Indian Ocean.
+function camera(t) {
+  const k = ease(prog(t, 0, DURATION));
+  const baseScale = PORTRAIT ? H / M.H * 0.95 : W / M.W * 1.05;
+  const s = baseScale * lerp(1.0, PORTRAIT ? 1.35 : 1.45, k);
+  const cx = lerp(PORTRAIT ? 118 : 108, 122, k), cy = lerp(48, 62, k);
+  return { s, ox: W / 2 - cx * s, oy: H / 2 - cy * s };
+}
+
+function drawBackground(t, mapAlpha) {
+  const g = ctx.createRadialGradient(W * .5, H * .55, 0, W * .5, H * .55, Math.max(W, H) * .75);
+  g.addColorStop(0, '#0F2E52'); g.addColorStop(.6, '#0A2140'); g.addColorStop(1, '#050F1E');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const cam = camera(t);
+  const r = Math.max(.9, cam.s * .2);
+  const focus = [C.antananarivo[0] - 10, C.antananarivo[1] - 6];
+  for (const [x, y] of M.points) {
+    const sx = cam.ox + x * cam.s, sy = cam.oy + y * cam.s;
+    if (sx < -5 || sy < -5 || sx > W + 5 || sy > H + 5) continue;
+    const d = Math.hypot(x - focus[0], (y - focus[1]) * 1.2);
+    const a = (d < 34 ? .75 - d / 34 * .4 : .26) * mapAlpha;
+    ctx.fillStyle = d < 34 ? `rgba(90,150,240,${a})` : `rgba(160,180,210,${a})`;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.2832); ctx.fill();
+  }
+  // corridors
+  const P = k => [cam.ox + C[k][0] * cam.s, cam.oy + C[k][1] * cam.s];
+  arcs.forEach(([a, b], i) => {
+    const st = 1.2 + i * .28, k = easeOut(prog(t, st, st + 1.6));
+    if (k <= 0) return;
+    const [x1, y1] = P(a), [x2, y2] = P(b);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * .28;
+    const pt = u => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2];
+    ctx.strokeStyle = `rgba(61,134,240,${.55 * mapAlpha})`; ctx.lineWidth = 1.3 * U;
+    ctx.beginPath(); ctx.moveTo(x1, y1);
+    for (let u = 0; u <= k; u += .02) ctx.lineTo(...pt(u));
+    ctx.lineTo(...pt(k)); ctx.stroke();
+    // travelling light
+    const u = ((t - st) * .35) % 1;
+    if (k >= 1) {
+      const [px, py] = pt(u);
+      const gl = ctx.createRadialGradient(px, py, 0, px, py, 7 * U);
+      gl.addColorStop(0, `rgba(200,225,255,${.9 * mapAlpha})`); gl.addColorStop(1, 'rgba(61,134,240,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, 7 * U, 0, 6.2832); ctx.fill();
+    }
+    if (k >= 1) { ctx.fillStyle = `rgba(220,232,250,${.8 * mapAlpha})`; ctx.beginPath(); ctx.arc(x2, y2, 2.2 * U, 0, 6.2832); ctx.fill(); }
+  });
+  hubs.forEach((h, i) => {
+    const [x, y] = P(h); const pulse = ((t * .6 + i * .25) % 1);
+    ctx.strokeStyle = `rgba(61,134,240,${(1 - pulse) * .7 * mapAlpha})`; ctx.lineWidth = 1.5 * U;
+    ctx.beginPath(); ctx.arc(x, y, (4 + pulse * 18) * U, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle = `rgba(120,175,255,${mapAlpha})`; ctx.beginPath(); ctx.arc(x, y, 3.2 * U, 0, 6.2832); ctx.fill();
+  });
+  // vignette for text legibility
+  const v = ctx.createLinearGradient(0, 0, 0, H);
+  v.addColorStop(0, 'rgba(5,15,30,.35)'); v.addColorStop(.5, 'rgba(5,15,30,0)'); v.addColorStop(1, 'rgba(5,15,30,.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+// Logo, drawn in its source coordinate space (x 90..1205, y 280..1005), centred at (cx, cy) with width w.
+function drawLogo(t0, t, cx, cy, w, opts = {}) {
+  const { alpha = 1, withTag = true, animate = true } = opts;
+  const s = w / 1115;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.translate(cx - (90 + 1115 / 2) * s, cy - (280 + 725 / 2) * s); ctx.scale(s, s);
+  const kDraw = animate ? ease(prog(t, t0, t0 + 1.4)) : 1;
+  const kFill = animate ? prog(t, t0 + 1.0, t0 + 1.8) : 1;
+  const k3 = animate ? easeOut(prog(t, t0 + 1.6, t0 + 2.4)) : 1;
+  const kT = animate ? prog(t, t0 + 2.4, t0 + 3.2) : 1;
+  // chevron outline draw
+  if (kFill < 1) {
+    ctx.setLineDash([4200 * kDraw, 5000]); ctx.lineWidth = 6; ctx.strokeStyle = BLUE_L; ctx.stroke(chev); ctx.setLineDash([]);
+  }
+  ctx.globalAlpha = alpha * kFill; ctx.fillStyle = BLUE; ctx.fill(chev);
+  // 3R
+  ctx.globalAlpha = alpha * k3;
+  const lift = (1 - k3) * 40;
+  const g = ctx.createLinearGradient(430, 660, 640, 920);
+  const sh = animate ? clamp((t - t0 - 2.4) / 1.2, 0, 1) : 1;  // sheen sweep
+  g.addColorStop(0, '#F2F4F7'); g.addColorStop(clamp(sh * .9), '#AEB4BC'); g.addColorStop(clamp(sh * .9 + .08), '#FFFFFF'); g.addColorStop(1, '#8D949D');
+  ctx.save(); ctx.translate(D.logo.three.x, D.logo.three.y + lift); ctx.scale(D.logo.three.s, D.logo.three.s); ctx.fillStyle = g;
+  ctx.setTransform(ctx.getTransform()); ctx.fill(p3); ctx.restore();
+  ctx.save(); ctx.translate(D.logo.r.x, D.logo.r.y + lift); ctx.scale(D.logo.r.s, D.logo.r.s); ctx.fillStyle = BLUE; ctx.fill(pR); ctx.restore();
+  if (withTag) {
+    ctx.globalAlpha = alpha * kT;
+    ctx.save(); ctx.translate(D.logo.tag.x, D.logo.tag.y); ctx.scale(D.logo.tag.s, D.logo.tag.s); ctx.fillStyle = SILVER; ctx.fill(pT); ctx.restore();
+  }
+  ctx.restore();
+}
+
+function text(str, x, y, { size = 32, weight = 400, color = '#fff', alpha = 1, align = 'center', spacing = 0, maxW = 0 } = {}) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  ctx.font = `${weight} ${size}px Montserrat`; ctx.letterSpacing = spacing + 'px';
+  if (maxW && ctx.measureText(str).width > maxW) { const k = maxW / ctx.measureText(str).width; ctx.font = `${weight} ${size * k}px Montserrat`; }
+  ctx.fillText(str, x, y); ctx.restore();
+}
+
+// wrap text into lines that fit maxW
+function wrap(str, size, weight, maxW) {
+  ctx.font = `${weight} ${size}px Montserrat`; ctx.letterSpacing = '0px';
+  const words = str.split(' '); const lines = []; let cur = '';
+  for (const w of words) { const n = cur ? cur + ' ' + w : w; if (ctx.measureText(n).width > maxW && cur) { lines.push(cur); cur = w; } else cur = n; }
+  if (cur) lines.push(cur); return lines;
+}
+
+function renderFrame(t) {
+  // map is bright during intro, dims while text scenes play
+  const mapAlpha = 1 - (PORTRAIT ? .62 : .45) * prog(t, 5.6, 6.4) + .25 * prog(t, 13.2, 14.2);
+  drawBackground(t, mapAlpha);
+
+  // Scene 1: logo reveal + tagline (0.3 to 6.2)
+  const logoW1 = PORTRAIT ? W * .7 : 620 * U;
+  if (t < 6.4) {
+    const out = ease(prog(t, 5.5, 6.3));
+    const cy = lerp(H * (PORTRAIT ? .42 : .43), H * .12, out);
+    drawLogo(.3, t, W / 2, cy, lerp(logoW1, 220 * U, out), { alpha: 1 - out });
+    const ka = prog(t, 3.6, 4.4) * (1 - prog(t, 5.2, 5.7));
+    const tl = PORTRAIT ? wrap(T.tagline, 40 * U, 300, W * .8) : [T.tagline];
+    tl.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .62 : .78) + i * 54 * U + (1 - easeOut(prog(t, 3.6, 4.4))) * 20 * U,
+      { size: (PORTRAIT ? 40 : 36) * U, weight: 300, alpha: ka, spacing: 1 }));
+  }
+
+  // Scene 2: core businesses (6.2 to 11.4)
+  if (t > 6.1 && t < 11.6) {
+    const fo = 1 - prog(t, 10.9, 11.4);
+    text(T.label, W / 2, H * (PORTRAIT ? .14 : .2), { size: 22 * U, weight: 600, color: BLUE_L, spacing: 6 * U, alpha: prog(t, 6.2, 6.8) * fo });
+    const n = T.items.length;
+    T.items.forEach((it, i) => {
+      const st = 6.6 + i * .55, k = easeOut(prog(t, st, st + .8)), a = k * fo;
+      let x, y, colW;
+      if (PORTRAIT) { colW = W * .78; x = W * .11; y = H * .22 + i * H * .17; }
+      else { colW = (W * .84) / n - 40 * U; x = W * .08 + i * (W * .84 / n) + 20 * U; y = H * .36; }
+      const dy = (1 - k) * 30 * U;
+      text(String(i + 1).padStart(2, '0'), x, y + dy, { size: 20 * U, weight: 600, color: BLUE_L, align: 'left', spacing: 3, alpha: a });
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = BLUE; ctx.fillRect(x, y + 22 * U + dy, colW * easeOut(prog(t, st + .1, st + 1)), 2 * U); ctx.restore();
+      const tLines = wrap(it[0], 38 * U, 500, colW);
+      tLines.forEach((l, j) => text(l, x, y + 80 * U + j * 46 * U + dy, { size: 38 * U, weight: 500, align: 'left', alpha: a }));
+      let yy = y + 80 * U + tLines.length * 46 * U + 18 * U;
+      [it[1], it[2]].forEach(sub => {
+        wrap(sub, 24 * U, 300, colW).forEach(l => { text(l, x, yy + dy, { size: 24 * U, weight: 300, color: SILVER, align: 'left', alpha: a * prog(t, st + .3, st + 1) }); yy += 34 * U; });
+      });
+    });
+  }
+
+  // Scene 3: motto (11.4 to 13.4)
+  if (t > 11.3 && t < 13.6) {
+    const k = prog(t, 11.4, 12.1) * (1 - prog(t, 13.0, 13.5));
+    const spread = lerp(28, 14, easeOut(prog(t, 11.4, 12.6)));
+    text(PORTRAIT ? 'LUX · CURIA' : 'LUX  ·  CURIA  ·  HUMILITAS', W / 2, H * .47, { size: (PORTRAIT ? 64 : 72) * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 });
+    if (PORTRAIT) text('HUMILITAS', W / 2, H * .47 + 90 * U, { size: 64 * U, weight: 300, spacing: spread * U, alpha: k });
+    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = BLUE; ctx.fillRect(W / 2 - 40 * U, H * .47 + (PORTRAIT ? 130 : 44) * U, 80 * U, 3 * U); ctx.restore();
+    text(T.principles, W / 2, H * .47 + (PORTRAIT ? 210 : 120) * U, { size: 28 * U, weight: 400, color: SILVER, spacing: 2, alpha: k * prog(t, 11.8, 12.4), maxW: W * .9 });
+  }
+
+  // Scene 4: closing card (13.3 to end)
+  if (t > 13.2) {
+    const k = easeOut(prog(t, 13.3, 14.1));
+    drawLogo(0, t, W / 2, H * (PORTRAIT ? .4 : .42), (PORTRAIT ? W * .62 : 520 * U) * lerp(.94, 1, k), { alpha: k, animate: false });
+    const lines = PORTRAIT ? wrap(T.closing, 40 * U, 300, W * .82) : [T.closing];
+    lines.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .6 : .74) + i * 54 * U, { size: (PORTRAIT ? 40 : 38) * U, weight: 300, alpha: prog(t, 13.7, 14.4), spacing: 1 }));
+    text(PORTRAIT ? T.tagline.split('. ')[0] + '.' : T.tagline, W / 2, H * (PORTRAIT ? .6 : .74) + (lines.length * 54 + 20) * U,
+      { size: 22 * U, weight: 500, color: BLUE_L, spacing: 3 * U, alpha: prog(t, 14.0, 14.6), maxW: W * .9 });
+  }
+}
+
+window.renderFrame = renderFrame;
+window.DURATION = DURATION;
+window.ready = document.fonts.load('300 20px Montserrat').then(() => document.fonts.load('600 20px Montserrat')).then(() => document.fonts.ready);
+if (!Q.has('render')) window.ready.then(() => { const st = performance.now(); (function loop() { const t = ((performance.now() - st) / 1000) % (DURATION + 1.5); renderFrame(Math.min(t, DURATION)); requestAnimationFrame(loop); })(); });
+</script>
+</body>
+</html>
