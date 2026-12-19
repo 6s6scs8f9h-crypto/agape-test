@@ -304,6 +304,11 @@ p{margin:0 0 1em}
 .pub h4{font-family:var(--head);font-weight:500;font-size:20px;color:var(--ink);margin:0 0 10px;line-height:1.3}
 .pub p{font-size:15px;color:var(--muted);flex:1}
 .pub--soon{border-top-color:var(--silver);background:transparent;border:1px dashed #cbd2dc;border-top:3px solid var(--silver)}
+.pubs-head{margin-top:clamp(56px,7vw,88px);max-width:760px}
+.pubs-head h3{font-family:var(--head);font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--ink);margin:0 0 10px}
+.pubs-head p{color:var(--muted);margin:0}
+.pubs--two{grid-template-columns:repeat(2,1fr);margin-top:28px}
+.pub .by{flex:none;font-size:13.5px;color:var(--blue);margin:0 0 10px}
 @media (max-width:900px){.feature{grid-template-columns:1fr}.convictions{columns:1}.pubs{grid-template-columns:1fr}}
 
 /* ---------- Contact ---------- */
