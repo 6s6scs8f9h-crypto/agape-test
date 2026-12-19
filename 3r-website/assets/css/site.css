@@ -401,3 +401,7 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 .pillar__icon{width:60px;height:60px;color:#fff;opacity:.92}
 .pillar:nth-child(1) .pillar__icon,.pillar:nth-child(3) .pillar__icon{color:var(--blue-400)}
 .pillar h3{margin-top:34px}
+
+/* BANI credit line */
+.bani{margin-bottom:20px}
+.credit{font-size:13.5px;color:#8f9bad;margin:0 0 clamp(70px,8vw,110px)}
