@@ -37,7 +37,7 @@ const T = {
       ['Strategic Operation', 'Public relations and public affairs', 'Advocacy, partnership and execution'],
       ['Advisory & Accompaniment', 'Public policy, strategy and performance', 'MEAL, innovation and leadership'],
     ],
-    principles: 'Rigorous  ·  Responsible  ·  Respectful',
+    principles: 'Rigorous, responsible, respectful',
     closing: 'A merchant house for Africa and the Indian Ocean',
   },
   fr: {
@@ -49,7 +49,7 @@ const T = {
       ['Opérations stratégiques', 'Relations et affaires publiques', 'Plaidoyer, partenariat et exécution'],
       ['Conseil & accompagnement', 'Politiques publiques, stratégie et performance', 'SERA, innovation et leadership'],
     ],
-    principles: 'Rigueur  ·  Responsabilité  ·  Respect',
+    principles: 'Rigueur, responsabilité, respect',
     closing: 'Une maison marchande pour l\u2019Afrique et l\u2019océan Indien',
   }
 }[LANG];
@@ -224,7 +224,7 @@ function renderFrame(t) {
   if (t > 11.3 && t < 13.6) {
     const k = prog(t, 11.4, 12.1) * (1 - prog(t, 13.0, 13.5));
     const spread = lerp(28, 14, easeOut(prog(t, 11.4, 12.6)));
-    text(PORTRAIT ? 'LUX · CURIA' : 'LUX  ·  CURIA  ·  HUMILITAS', W / 2, H * .47, { size: (PORTRAIT ? 64 : 72) * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 });
+    text(PORTRAIT ? 'LUX, CURIA' : 'LUX,  CURIA,  HUMILITAS', W / 2, H * .47, { size: (PORTRAIT ? 64 : 72) * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 });
     if (PORTRAIT) text('HUMILITAS', W / 2, H * .47 + 90 * U, { size: 64 * U, weight: 300, spacing: spread * U, alpha: k });
     ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = BLUE; ctx.fillRect(W / 2 - 40 * U, H * .47 + (PORTRAIT ? 130 : 44) * U, 80 * U, 3 * U); ctx.restore();
     text(T.principles, W / 2, H * .47 + (PORTRAIT ? 210 : 120) * U, { size: 28 * U, weight: 400, color: SILVER, spacing: 2, alpha: k * prog(t, 11.8, 12.4), maxW: W * .9 });

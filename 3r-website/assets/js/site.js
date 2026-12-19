@@ -1,4 +1,4 @@
-/* 3R · Geoeconomic Architects, site behaviour (no dependencies) */
+/* 3R Geoeconomic Architects, site behaviour (no dependencies) */
 (function () {
   'use strict';
   var html = document.documentElement;

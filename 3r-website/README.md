@@ -1,4 +1,4 @@
-# 3R · Geoeconomic Architects website
+# 3R Geoeconomic Architects website
 
 Static, bilingual (English / French) website. No build step and no external services:
 fonts, images and video are all in `assets/`.
