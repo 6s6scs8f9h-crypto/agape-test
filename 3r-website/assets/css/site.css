@@ -485,3 +485,7 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 .blog .kicker + h2{margin-top:0}
 .blog .kicker:first-child{margin-top:0}
 .blog-stats{hyphens:manual;-webkit-hyphens:manual}
+.blog-stats--3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.blog-stats--3{grid-template-columns:1fr}}
+.blog .pullq{font-family:var(--head);font-weight:300;font-size:22px;line-height:1.45;color:var(--blue);border-left:3px solid var(--blue);padding:4px 0 4px 22px;margin:34px 0}
+.blog .src{font-size:13.5px;color:var(--muted);margin-top:-6px}
