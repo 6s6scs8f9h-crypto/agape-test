@@ -492,3 +492,7 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 .pub__img{display:block;margin:-32px -32px 24px;aspect-ratio:16/9;overflow:hidden;background:#0A2140}
 .pub__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
 .pub:hover .pub__img img{transform:scale(1.04)}
+.sig .sig__in{display:flex;width:max-content;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#c9d3e2;text-decoration:none;transition:color .3s}
+.sig .sig__in span{color:inherit}
+.sig .sig__in:hover{color:#fff}
+.sig .sig__in:hover span{text-decoration:underline}
