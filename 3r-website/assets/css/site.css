@@ -549,3 +549,6 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 /* Reach icons */
 .reach__pts .ico,.corridors .ico{display:block;width:30px;height:30px;color:var(--blue-400);margin-bottom:14px}
 .corridors .ico{width:28px;height:28px;margin-bottom:16px}
+.tier small{display:flex;align-items:center;gap:14px}
+.tier .ico{width:28px;height:28px;flex:none;color:var(--navy-700)}
+.tier--3r .ico{color:var(--blue-400)}
