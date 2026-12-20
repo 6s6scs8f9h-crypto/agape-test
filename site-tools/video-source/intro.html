@@ -14,6 +14,7 @@ html,body{margin:0;background:#061325;overflow:hidden}
 canvas{display:block}
 </style>
 <script src="data.js"></script>
+<script src="bg.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -76,6 +77,37 @@ const arcs = [
   ['portlouis', 'dubai'], ['johannesburg', 'saopaulo'], ['portlouis', 'mumbai'],
 ];
 
+
+// ---------- background photographs (drawn style, original colours) ----------
+const PH = {};
+function loadImg(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+const photosReady = Promise.all(['geneva', 'geneva_l', 'burj'].map(k => loadImg(window.BG[k]).then(i => PH[k] = i)));
+// glide: 'down' (top to bottom), 'up' (bottom to top); in portrait frames the glide is sideways for wide crops
+function drawPhoto(img, k, dir, alpha, u0 = 0, u1 = 1) {
+  if (!img || alpha <= 0) return;
+  const s = Math.max(W / img.width, H / img.height) * 1.04;
+  const dw = img.width * s, dh = img.height * s;
+  const ex = dw - W, ey = dh - H;
+  const u = lerp(u0, u1, dir === 'up' ? 1 - k : k);
+  const x = -ex * (ey > ex ? .5 : u), y = -ey * (ey > ex ? u : .5);
+  ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(img, x, y, dw, dh); ctx.restore();
+}
+function drawPhotos(t, mapAlpha) {
+  const base = .9 * clamp(.35 + .65 * mapAlpha, 0, 1);
+  const gIn = prog(t, 0, .8), gOut = 1 - prog(t, 6.2, 7.6);
+  const bIn = prog(t, 6.2, 7.6);
+  drawPhoto(PORTRAIT ? PH.geneva : PH.geneva_l, ease(prog(t, 0, 7.6)), 'down', Math.min(1, base * 1.1) * gIn * gOut, 0, PORTRAIT ? .22 : 1);
+  drawPhoto(PH.burj, ease(prog(t, 6.2, DURATION)), 'up', base * bIn);
+  // navy veil so the map and text stay legible
+  ctx.fillStyle = 'rgba(6,19,37,.16)'; ctx.fillRect(0, 0, W, H);
+}
+
+// Africa, Madagascar and the Mascarenes (map units)
+function isAfrica(x, y) {
+  if (x > 128.5 && x < 141 && y > 65 && y < 80) return true;
+  const e = ((x - 113.5) / 23) ** 2 + ((y - 58) / 22) ** 2;
+  return e < 1 && !(x > 126.5 && y < 51.5) && y > 37;
+}
 // Map camera: start on the world, ease towards Africa & the Indian Ocean.
 function camera(t) {
   const k = ease(prog(t, 0, DURATION));
@@ -90,16 +122,18 @@ function drawBackground(t, mapAlpha) {
   g.addColorStop(0, '#0F2E52'); g.addColorStop(.6, '#0A2140'); g.addColorStop(1, '#050F1E');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
+  // Drawn photographs behind the map: Geneva, then the Burj Al Arab, each gliding slowly.
+  drawPhotos(t, mapAlpha);
+
   const cam = camera(t);
   const r = Math.max(.9, cam.s * .2);
-  const focus = [C.antananarivo[0] - 10, C.antananarivo[1] - 6];
   for (const [x, y] of M.points) {
     const sx = cam.ox + x * cam.s, sy = cam.oy + y * cam.s;
     if (sx < -5 || sy < -5 || sx > W + 5 || sy > H + 5) continue;
-    const d = Math.hypot(x - focus[0], (y - focus[1]) * 1.2);
-    const a = (d < 34 ? .75 - d / 34 * .4 : .26) * mapAlpha;
-    ctx.fillStyle = d < 34 ? `rgba(90,150,240,${a})` : `rgba(160,180,210,${a})`;
-    ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.2832); ctx.fill();
+    const af = isAfrica(x, y);
+    const a = Math.min(1, (af ? 1 : .3) * (.55 + .45 * mapAlpha));
+    ctx.fillStyle = af ? `rgba(185,215,255,${a})` : `rgba(200,215,235,${a})`;
+    ctx.beginPath(); ctx.arc(sx, sy, af ? r * 1.35 : r, 0, 6.2832); ctx.fill();
   }
   // corridors
   const P = k => [cam.ox + C[k][0] * cam.s, cam.oy + C[k][1] * cam.s];
@@ -168,7 +202,7 @@ function drawLogo(t0, t, cx, cy, w, opts = {}) {
 
 function text(str, x, y, { size = 32, weight = 400, color = '#fff', alpha = 1, align = 'center', spacing = 0, maxW = 0 } = {}) {
   ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-  ctx.font = `${weight} ${size}px Montserrat`; ctx.letterSpacing = spacing + 'px';
+  ctx.font = `${weight} ${size}px Montserrat`; ctx.letterSpacing = spacing + 'px'; ctx.shadowColor = 'rgba(5,15,30,.75)'; ctx.shadowBlur = 14 * U;
   if (maxW && ctx.measureText(str).width > maxW) { const k = maxW / ctx.measureText(str).width; ctx.font = `${weight} ${size * k}px Montserrat`; }
   ctx.fillText(str, x, y); ctx.restore();
 }
@@ -247,7 +281,7 @@ function renderFrame(tt) {
 
 window.renderFrame = renderFrame;
 window.DURATION = DURATION;
-window.ready = document.fonts.load('300 20px Montserrat').then(() => document.fonts.load('600 20px Montserrat')).then(() => document.fonts.ready);
+window.ready = photosReady.then(() => document.fonts.load('300 20px Montserrat').then(() => document.fonts.load('600 20px Montserrat')).then(() => document.fonts.ready));
 if (!Q.has('render')) window.ready.then(() => { const st = performance.now(); (function loop() { const t = ((performance.now() - st) / 1000) % (DURATION + 1.5); renderFrame(Math.min(t, DURATION)); requestAnimationFrame(loop); })(); });
 </script>
 </body>
