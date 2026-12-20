@@ -545,3 +545,7 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 .blog blockquote{border-left:0;padding:0 0 0 24px}
 .blog .callout--read{border-left:0}
 .blog .pullq{border-left:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Reach icons */
+.reach__pts .ico,.corridors .ico{display:block;width:30px;height:30px;color:var(--blue-400);margin-bottom:14px}
+.corridors .ico{width:28px;height:28px;margin-bottom:16px}
