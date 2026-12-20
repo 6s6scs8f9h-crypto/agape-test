@@ -125,3 +125,16 @@ document.querySelectorAll('.vid video').forEach(function(v,_,all){
   v.addEventListener('contextmenu',function(e){e.preventDefault();});
   v.addEventListener('play',function(){all.forEach(function(o){if(o!==v)o.pause();});});
 });
+
+/* Share buttons: native share sheet where available, otherwise copy the link */
+document.querySelectorAll('[data-share]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var l=document.documentElement.lang==='fr'?'fr':'en';
+    var url=location.origin+location.pathname+(l==='fr'?'?lang=fr':'');
+    var title=document.title;
+    if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return;}
+    var done=function(){var lab=b.querySelector('.share__label'),old=lab.innerHTML;lab.textContent=b.getAttribute('data-'+l+'-done');setTimeout(function(){lab.innerHTML=old;},2000);};
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('',url);});}else{prompt('',url);}
+  });
+});
+document.querySelectorAll('.vpage video').forEach(function(v){v.addEventListener('contextmenu',function(e){e.preventDefault();});});
