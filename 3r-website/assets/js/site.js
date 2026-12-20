@@ -119,3 +119,9 @@
   /* ---------- Year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* Videos: no context menu, one plays at a time */
+document.querySelectorAll('.vid video').forEach(function(v,_,all){
+  v.addEventListener('contextmenu',function(e){e.preventDefault();});
+  v.addEventListener('play',function(){all.forEach(function(o){if(o!==v)o.pause();});});
+});
