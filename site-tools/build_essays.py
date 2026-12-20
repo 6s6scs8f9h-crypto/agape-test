@@ -499,7 +499,7 @@ def page(a, others):
         for o in others)
     AUTHOR = a.get('author', globals()['AUTHOR'])
     if not a.get('role_en') and AUTHOR == globals()['AUTHOR']:
-        a = dict(a, role_en='Advisor, 3R Geoeconomic Architects', role_fr='Conseiller, 3R Geoeconomic Architects')
+        a = dict(a, role_en='Senior Advisor, 3R Geoeconomic Architects', role_fr='Conseiller principal, 3R Geoeconomic Architects')
     role = (f'<span data-l="en">{e(a["role_en"])}</span><span data-l="fr">{e(a["role_fr"])}</span>') if a.get('role_en') else ''
     title_en = f'{a["title_en"]}, by {AUTHOR}, 3R Geoeconomic Architects'
     title_fr = f'{a["title"]}, par {AUTHOR}, 3R Geoeconomic Architects'
