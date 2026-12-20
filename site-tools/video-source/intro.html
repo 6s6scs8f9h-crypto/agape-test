@@ -191,9 +191,9 @@ function drawLogo(t0, t, cx, cy, w, opts = {}) {
   // 3R
   ctx.globalAlpha = alpha * k3;
   const lift = (1 - k3) * 40;
-  const g = ctx.createLinearGradient(430, 660, 640, 920);
-  const sh = animate ? clamp((t - t0 - 1.2) / 1.0, 0, 1) : 1;  // sheen sweep
-  g.addColorStop(0, '#F2F4F7'); g.addColorStop(clamp(sh * .9), '#AEB4BC'); g.addColorStop(clamp(sh * .9 + .08), '#FFFFFF'); g.addColorStop(1, '#8D949D');
+  const g = ctx.createLinearGradient(0, -700, 572, 14);
+  // brushed metallic silver, with a soft light passing across it once
+  g.addColorStop(0, '#C9CED4'); g.addColorStop(.42, '#878E97'); g.addColorStop(.5, '#DDE1E6'); g.addColorStop(.58, '#9AA1A9'); g.addColorStop(1, '#646B73');
   ctx.save(); ctx.translate(D.logo.three.x, D.logo.three.y + lift); ctx.scale(D.logo.three.s, D.logo.three.s); ctx.fillStyle = g;
   ctx.setTransform(ctx.getTransform()); ctx.fill(p3); ctx.restore();
   ctx.save(); ctx.translate(D.logo.r.x, D.logo.r.y + lift); ctx.scale(D.logo.r.s, D.logo.r.s); ctx.fillStyle = BLUE; ctx.fill(pR); ctx.restore();
