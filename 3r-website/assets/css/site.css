@@ -534,3 +534,14 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 @media (max-width:800px){.vpage{grid-template-columns:1fr}.vpage__player{max-width:420px;width:100%;margin:0 auto}.vmores{grid-template-columns:1fr}.vmore img{aspect-ratio:16/10}.vmores{gap:20px}}
 .art-hero__img--cut{box-shadow:none;max-height:560px;width:auto;margin:0 auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
 @media (max-width:760px){.art-hero__img--cut{max-height:320px;max-width:none}}
+/* Restrained style: no accent side bars or corner brackets */
+.tier,.tier--3r{border-left:0}
+.adv-intro blockquote{border-left:0;padding-left:0}
+.reach__pts div{border-left:0;padding-left:0}
+.view{border-left:0}
+.split__media::before,.foreword__img::after{content:none}
+.domain li::before{width:5px;height:5px;border-radius:50%;top:15px}
+.blog-epigraph{border-left:0;padding:0}
+.blog blockquote{border-left:0;padding:0 0 0 24px}
+.blog .callout--read{border-left:0}
+.blog .pullq{border-left:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
