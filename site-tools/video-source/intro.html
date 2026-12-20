@@ -42,7 +42,7 @@ const T = {
     closing: 'A merchant house for Africa and the Indian Ocean',
   },
   fr: {
-    tagline: 'Ancrés en Afrique et dans l\u2019océan Indien. Connectés au monde.',
+    tagline: 'Ancrés en Afrique et dans l\u2019océan Indien. Connectant le monde.',
     label: 'NOS MÉTIERS',
     items: [
       ['Architecture géoéconomique', 'Intelligence géoéconomique', 'Entrée et positionnement sur les marchés'],
@@ -287,10 +287,12 @@ function renderFrame(tt) {
   if (t > 13.2) {
     const k = easeOut(prog(t, 13.3, 14.1));
     drawLogo(0, t, W / 2, H * (PORTRAIT ? .4 : .42), (PORTRAIT ? W * .62 : 520 * U) * lerp(.94, 1, k), { alpha: k, animate: false });
-    const lines = PORTRAIT ? wrap(T.closing, 40 * U, 300, W * .82) : [T.closing];
-    lines.forEach((l, i) => text(l, W / 2, H * (PORTRAIT ? .6 : .74) + i * 54 * U, { size: (PORTRAIT ? 40 : 38) * U, weight: 300, alpha: prog(t, 13.7, 14.4), spacing: 1 }));
-    text(PORTRAIT ? T.tagline.split('. ')[0] + '.' : T.tagline, W / 2, H * (PORTRAIT ? .6 : .74) + (lines.length * 54 + 20) * U,
-      { size: 24 * U, weight: 600, color: '#8DB8FF', spacing: 3 * U, alpha: prog(t, 14.0, 14.6), maxW: W * .9 });
+    // closing words: the tagline, in full
+    const [s1, s2] = T.tagline.split('. ').map((x, i, a) => i < a.length - 1 ? x + '.' : x);
+    const l1 = PORTRAIT ? s1.split(/ (?=and |et dans )/) : [s1];
+    const y0 = H * (PORTRAIT ? .6 : .72);
+    l1.forEach((l, i) => text(l, W / 2, y0 + i * 54 * U, { size: (PORTRAIT ? 40 : 40) * U, weight: 300, alpha: prog(t, 13.7, 14.4), spacing: 1, maxW: W * .9 }));
+    text(s2, W / 2, y0 + (l1.length * 54 + 14) * U, { size: 40 * U, weight: 400, color: '#8DB8FF', alpha: prog(t, 14.0, 14.6), spacing: 1, maxW: W * .9 });
   }
   }
 }
