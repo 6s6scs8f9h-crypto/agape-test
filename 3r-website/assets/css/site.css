@@ -573,3 +573,5 @@ html.film-on .hdr:not(.is-solid):not(.nav-open) .hdr__logo{opacity:0;pointer-eve
 .sig--img img{width:64px;height:auto;flex:none}
 .sig--img > div{display:flex;flex-direction:column}
 .dl-band--sky{background:var(--paper) url(../img/perspectives/skyline.png) center bottom/min(900px,100%) auto no-repeat;padding-bottom:calc(clamp(50px,6vw,80px) + min(225px,25vw))}
+.motto__label{margin:clamp(60px,8vw,100px) 0 0;text-align:center;font-family:var(--head);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.motto__label + .motto{margin-top:22px}

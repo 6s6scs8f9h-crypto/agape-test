@@ -194,12 +194,12 @@ t('pu_rows', [
   ('Purpose', 'So that what we build outlasts us.'),
   ('Mission', 'To help the region finance, govern and build its own future, with partners worthy of its trust.'),
   ('Horizon', 'Projects measured in decades, relationships measured in generations.'),
-  ('Motto', 'Lux, Curia, Humilitas: light, counsel and humility.'),
+  ('Family motto', 'Lux, Curia, Humilitas, the motto of the founding family: light, counsel and humility.'),
 ], [
   ('Raison d’être', 'Pour que ce que nous bâtissons nous survive.'),
   ('Mission', 'Aider la région à financer, gouverner et bâtir son propre avenir, avec des partenaires dignes de sa confiance.'),
   ('Horizon', 'Des projets qui se mesurent en décennies, des relations qui se mesurent en générations.'),
-  ('Devise', 'Lux, Curia, Humilitas : la lumière, le conseil et l’humilité.'),
+  ('Devise familiale', 'Lux, Curia, Humilitas, la devise de la famille fondatrice : la lumière, le conseil et l’humilité.'),
 ])
 t('pu_caption', 'The baobab: an old tree and a young one, sharing the same roots', 'Le baobab : un arbre ancien et un jeune arbre, nourris des mêmes racines')
 

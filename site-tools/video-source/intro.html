@@ -50,7 +50,7 @@ const T = {
       ['Opérations stratégiques', 'Relations et affaires publiques', 'Plaidoyer, partenariat et exécution'],
       ['Conseil & accompagnement', 'Politiques publiques, stratégie et performance', 'SERA, innovation et leadership'],
     ],
-    principles: 'Rigueur, responsabilité, respect',
+    principles: 'Rigoureux, responsables, respectueux',
     closing: 'Une maison marchande pour l\u2019Afrique et l\u2019océan Indien',
   }
 }[LANG];
@@ -273,14 +273,14 @@ function renderFrame(tt) {
     });
   }
 
-  // Scene 3: motto (11.4 to 13.4)
+  // Scene 3: the three commitments (11.4 to 13.4)
   if (t > 11.3 && t < 13.6) {
     const k = prog(t, 11.4, 12.1) * (1 - prog(t, 13.0, 13.5));
-    const spread = lerp(28, 14, easeOut(prog(t, 11.4, 12.6)));
-    text(PORTRAIT ? 'LUX, CURIA' : 'LUX,  CURIA,  HUMILITAS', W / 2, H * .47, { size: (PORTRAIT ? 64 : 72) * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 });
-    if (PORTRAIT) text('HUMILITAS', W / 2, H * .47 + 90 * U, { size: 64 * U, weight: 300, spacing: spread * U, alpha: k });
-    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = BLUE; ctx.fillRect(W / 2 - 40 * U, H * .47 + (PORTRAIT ? 130 : 44) * U, 80 * U, 3 * U); ctx.restore();
-    text(T.principles, W / 2, H * .47 + (PORTRAIT ? 210 : 120) * U, { size: 30 * U, weight: 500, color: '#E3E9F1', spacing: 2, alpha: k * prog(t, 11.8, 12.4), maxW: W * .9 });
+    const spread = lerp(16, 8, easeOut(prog(t, 11.4, 12.6)));
+    const words = T.principles.toUpperCase().split(', ');
+    if (PORTRAIT) words.forEach((w, i) => text(w + (i < 2 ? ',' : ''), W / 2, H * .40 + i * 104 * U, { size: 72 * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 }));
+    else text(words.join(',  '), W / 2, H * .5, { size: 60 * U, weight: 300, spacing: spread * U, alpha: k, maxW: W * .9 });
+    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = BLUE; ctx.fillRect(W / 2 - 40 * U, H * (PORTRAIT ? .40 : .5) + (PORTRAIT ? 262 : 44) * U, 80 * U, 3 * U); ctx.restore();
   }
 
   // Scene 4: closing card (13.3 to end)
