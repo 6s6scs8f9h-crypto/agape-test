@@ -369,7 +369,7 @@ def build_mlrm():
     toc_en = toc_from(se, 'h2', 'e')
     return dict(
         author='Rivo Ratsimanetrimanana',
-        role_en='Advisor, 3R Geoeconomic Architects. Regional manager, real assets', role_fr='Conseiller, 3R Geoeconomic Architects. Responsable régional, actifs réels',
+        role_en='Advisor. Regional manager, real assets', role_fr='Conseiller. Responsable régional, actifs réels',
         title_en='Navigating complexity: the Malagasy Leadership Resilience Model',
         sub_en='A framework for purpose-driven leadership, institutional legitimacy and human flourishing in Madagascar',
         quote_en='Sustainable development is ultimately constrained not by resources but by the quality of leadership systems capable of mobilising those resources.',
@@ -499,7 +499,7 @@ def page(a, others):
         for o in others)
     AUTHOR = a.get('author', globals()['AUTHOR'])
     if not a.get('role_en') and AUTHOR == globals()['AUTHOR']:
-        a = dict(a, role_en='Senior Advisor, 3R Geoeconomic Architects', role_fr='Conseiller principal, 3R Geoeconomic Architects')
+        a = dict(a, role_en='Senior Advisor', role_fr='Conseiller principal')
     role = (f'<span data-l="en">{e(a["role_en"])}</span><span data-l="fr">{e(a["role_fr"])}</span>') if a.get('role_en') else ''
     title_en = f'{a["title_en"]}, by {AUTHOR}, 3R Geoeconomic Architects'
     title_fr = f'{a["title"]}, par {AUTHOR}, 3R Geoeconomic Architects'
