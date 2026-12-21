@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Agapé">
+<meta name="apple-mobile-web-app-title" content="AIO">
 <meta name="theme-color" content="#F2F5F8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Agapé · demo</title>
+<title>AIO · demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,36 +38,40 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 
 <!-- HOME -->
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div style="background: #0A2A43; color: #FFFFFF; padding: 28px 20px 28px">
+<div style="background: #0A2A43; color: #FFFFFF; padding: 24px 20px 26px">
   <div style="display: flex; justify-content: space-between; align-items: center">
-    <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.32em">AGAPÉ</span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 16px; font-weight: 600; letter-spacing: 0.4em">AIO</span>
+      <span style="font-size: 10px; color: #8EC3E6; letter-spacing: 0.04em">Africa · Indian Ocean · All in one</span>
+    </div>
     <div style="display: flex; align-items: center; gap: 10px">
       <span style="font-size: 14px; color: #C9DCEA">Hello Awa</span>
       <span style="width: 36px; height: 36px; border-radius: 50%; background: #8EC3E6; color: #0A2A43; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">A</span>
     </div>
   </div>
-  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 32px">
-    <span style="font-size: 13px; color: #A9C6DC">Total balance · 5 currencies</span>
-    <div style="display: flex; align-items: center; gap: 10px">
-      <span style="font-size: 42px; font-weight: 600; letter-spacing: -0.02em">{{ totalLabel }}</span>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 26px">
+    <span style="font-size: 13px; color: #A9C6DC">Total balance · francs, card, euros and crypto</span>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 34px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">{{ totalLabel }}</span>
       <button onClick="{{ toggleHide }}" aria-label="Show or hide balance" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #A9C6DC">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
       </button>
     </div>
-    <span style="font-size: 12px; color: #A9C6DC; background: #133C5C; padding: 5px 12px; border-radius: 999px">Crop cover active · Coop Bouaké</span>
+    <span style="font-size: 13px; color: #A9C6DC">{{ totalUsdLabel }}</span>
+    <span style="font-size: 12px; color: #A9C6DC; background: #133C5C; padding: 5px 12px; border-radius: 999px; margin-top: 6px">Crop cover active · Coop Bouaké</span>
   </div>
-  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 28px">
-    <button onClick="{{ startSend }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 24px">
+    <button onClick="{{ goPay }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
       <span style="width: 52px; height: 52px; border-radius: 50%; background: #1C4566; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4z"></path></svg></span>
       <span style="font-size: 12px; color: #E3EEF6">Send</span>
     </button>
-    <button onClick="{{ startExchange }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <button onClick="{{ goConvert }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
       <span style="width: 52px; height: 52px; border-radius: 50%; background: #1C4566; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"></path><path d="M20 16H6l4 4"></path></svg></span>
-      <span style="font-size: 12px; color: #E3EEF6">Exchange</span>
+      <span style="font-size: 12px; color: #E3EEF6">Convert</span>
     </button>
-    <button onClick="{{ startCash }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-      <span style="width: 52px; height: 52px; border-radius: 50%; background: #1C4566; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 10v4M18 10v4"></path></svg></span>
-      <span style="font-size: 12px; color: #E3EEF6">Cash out</span>
+    <button onClick="{{ goCard }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+      <span style="width: 52px; height: 52px; border-radius: 50%; background: #1C4566; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M2 10h20"></path><path d="M12 13v4M10 15h4"></path></svg></span>
+      <span style="font-size: 12px; color: #E3EEF6">Top up card</span>
     </button>
     <button onClick="{{ goGetPaid }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px">
       <span style="width: 52px; height: 52px; border-radius: 50%; background: #8EC3E6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2A43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"></path><path d="m7 9 5 5 5-5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span>
@@ -77,16 +81,16 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 </div>
 <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px; margin-top: -4px">
   <div style="background: #FFFFFF; border-radius: 20px; padding: 6px 0">
-    <sc-for list="{{ accounts }}" as="acc" hint-placeholder-count="4">
+    <sc-for list="{{ accounts }}" as="acc" hint-placeholder-count="5">
       <button onClick="{{ acc.open }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; box-sizing: border-box">
         <span style="width: 40px; height: 40px; border-radius: 50%; background: {{ acc.bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; flex: none">{{ acc.badge }}</span>
         <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
           <span style="font-size: 15px; font-weight: 600">{{ acc.name }}</span>
-          <span style="font-size: 13px; color: #5A6B7A">{{ acc.sub }}</span>
+          <span style="font-size: 12px; color: #5A6B7A">{{ acc.sub }}</span>
         </span>
         <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
-          <span style="font-size: 15px; font-weight: 600">{{ acc.amount }}</span>
-          <span style="font-size: 13px; color: #5A6B7A">{{ acc.usdEq }}</span>
+          <span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{ acc.amount }}</span>
+          <span style="font-size: 12px; color: #5A6B7A; white-space: nowrap">{{ acc.eq }}</span>
         </span>
       </button>
     </sc-for>
@@ -95,7 +99,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
     <span style="width: 44px; height: 44px; border-radius: 50%; background: #2F80A8; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="12" cy="12.5" r="3.5"></circle><path d="M12 9v1M7 20v1.5M17 20v1.5"></path></svg></span>
     <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
       <span style="font-size: 15px; font-weight: 600">Savings · {{ savTotal }}</span>
-      <span style="font-size: 13px; color: #3D5266">Earning up to {{ bestNet }} a year, after fees</span>
+      <span style="font-size: 13px; color: #3D5266">About 3.5% a year after fees, in T-bills</span>
     </span>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D5266" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
   </button>
@@ -109,7 +113,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
   </button>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 16px 0 8px">
     <div style="font-size: 15px; font-weight: 600; padding: 0 16px 6px">Recent</div>
-    <sc-for list="{{ txs }}" as="t" hint-placeholder-count="4">
+    <sc-for list="{{ txs }}" as="t" hint-placeholder-count="5">
       <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px">
         <span style="width: 40px; height: 40px; border-radius: 50%; background: #EAF1F7; color: #0A2A43; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex: none">{{ t.badge }}</span>
         <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
@@ -120,15 +124,26 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       </div>
     </sc-for>
   </div>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
+    <span style="width: 32px; height: 32px; border-radius: 50%; background: #EAF1F7; color: #0A2A43; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none">1:1</span>
+    <span style="font-size: 12px; color: #3D5266; line-height: 1.5">Your francs are held 1:1 at our partner bank and recorded as tokens on its own ledger. Coming later: XOFC, a fully backed digital CFA franc, open to all.</span>
+  </div>
 </div>
-<p style="margin: 0; padding: 0 20px 20px; font-size: 11px; color: #5A6B7A; text-align: center; line-height: 1.5">Agapé · illustrative demo, not a real service. No real money moves.</p>
+<p style="margin: 0; padding: 0 20px 20px; font-size: 11px; color: #5A6B7A; text-align: center; line-height: 1.5">AIO · proposed name · illustrative demo, not a real service. No real money moves.</p>
 </sc-if>
 
 <!-- PAY -->
 <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 16px">
   <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Pay</h1>
-  <p style="margin: 0; font-size: 14px; color: #5A6B7A; line-height: 1.5">Send to members in seconds, in CFA francs or XOFC, and across borders in minutes. Stablecoins work in the background.</p>
+  <p style="margin: 0; font-size: 14px; color: #5A6B7A; line-height: 1.5">Free and instant between members, by QR at the market, and to Madagascar in minutes with the fee shown upfront.</p>
+  <button onClick="{{ startQr }}" style="background: #0A2A43; color: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px">
+    <span style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A2A43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg></span>
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 15px; font-weight: 600">Scan to pay at the market</span>
+      <span style="font-size: 13px; color: #C9DCEA">Free · round-ups go to T-bills</span>
+    </span>
+  </button>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 0">
     <div style="font-size: 13px; font-weight: 600; color: #5A6B7A; padding: 8px 16px">Send to</div>
     <sc-for list="{{ recipients }}" as="r" hint-placeholder-count="4">
@@ -138,7 +153,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
           <span style="font-size: 15px; font-weight: 600">{{ r.name }}</span>
           <span style="font-size: 13px; color: #5A6B7A">{{ r.sub }}</span>
         </span>
-        <span style="font-size: 12px; color: #0A2A43; background: #EAF1F7; padding: 4px 10px; border-radius: 999px">{{ r.feeTag }}</span>
+        <span style="font-size: 12px; color: #0A2A43; background: #EAF1F7; padding: 4px 10px; border-radius: 999px; white-space: nowrap">{{ r.feeTag }}</span>
       </button>
     </sc-for>
   </div>
@@ -149,6 +164,105 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       <span style="font-size: 13px; color: #5A6B7A">CFA francs at a partner agent, branch or mobile money</span>
     </span>
   </button>
+  <div style="background: #DCE8F2; border-radius: 20px; padding: 14px 16px; font-size: 12px; color: #3D5266; line-height: 1.5">Between members, money moves token to token inside the partner bank and settles at once. To Madagascar, francs become EURC behind the screen, then ariary at a local partner bank.</div>
+</div>
+</sc-if>
+
+<!-- CONVERT -->
+<sc-if value="{{ isConvert }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Convert</h1>
+  <p style="margin: 0; font-size: 14px; color: #5A6B7A; line-height: 1.5">Crypto into francs and back, in seconds. You see the rate and the fee before you confirm.</p>
+  <div style="background: #0A2A43; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; color: #A9C6DC">Crypto and digital euros</span>
+      <span style="font-size: 28px; font-weight: 600">{{ cryptoTotal }}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #23506F; padding-top: 8px">
+      <sc-for list="{{ wallet }}" as="w" hint-placeholder-count="3">
+        <button onClick="{{ w.open }}" style="display: flex; align-items: center; gap: 10px; padding: 6px 0">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: {{ w.bg }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none">{{ w.badge }}</span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 600">{{ w.name }}</span><span style="font-size: 12px; color: #A9C6DC">{{ w.price }}</span></span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px"><span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{ w.amount }}</span><span style="font-size: 12px; color: #A9C6DC; white-space: nowrap">{{ w.eq }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button onClick="{{ sellCrypto }}" style="height: 46px; border-radius: 999px; background: #FFFFFF; color: #0A2A43; font-weight: 600; font-size: 14px; text-align: center">Crypto → francs</button>
+      <button onClick="{{ buyCrypto }}" style="height: 46px; border-radius: 999px; background: #1C4566; color: #FFFFFF; font-weight: 600; font-size: 14px; text-align: center">Francs → crypto</button>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 15px; font-weight: 600">Receive crypto</span>
+    <span style="font-size: 13px; color: #5A6B7A; line-height: 1.45">Anyone can send you crypto. Keep it, or let it land as francs automatically.</span>
+    <div style="background: #F2F5F8; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 12px; color: #5A6B7A">Your Bitcoin address</span>
+        <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.04em">bc1q 8fz3 … k7r2</span>
+      </div>
+      <button onClick="{{ copyAddr }}" style="height: 38px; padding: 0 14px; border-radius: 999px; background: #0A2A43; color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: center; flex: none">{{ copyLabel }}</button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="flex: 1; font-size: 13px; color: #3D5266; line-height: 1.4">Land crypto as francs automatically</span>
+      <button onClick="{{ toggleAutoLand }}" aria-label="Land crypto as francs" aria-pressed="{{ autoLand }}" style="width: 52px; height: 32px; border-radius: 16px; background: {{ autoLandBg }}; position: relative; flex: none">
+        <span style="position: absolute; top: 4px; left: {{ autoLandKnob }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
+      </button>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 15px; font-weight: 600">Fees</span>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 10px"><span style="color: #5A6B7A">Crypto ↔ francs</span><span style="font-weight: 600; text-align: right">{{ cryptoFeeLabel }}</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 10px"><span style="color: #5A6B7A">EURC ↔ francs</span><span style="font-weight: 600">0.5%</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; gap: 10px"><span style="color: #5A6B7A">Euro rate</span><span style="font-weight: 600">1 EUR = 655.957 F, fixed</span></div>
+    <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5">Conversions are carried out by a licensed partner. Crypto prices move; the rate is held for 30 seconds once you confirm. Prices shown are indicative.</span>
+  </div>
+</div>
+</sc-if>
+
+<!-- CARD -->
+<sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Card</h1>
+  <div style="background: linear-gradient(135deg, #0A2A43 0%, #1C5A85 100%); color: #FFFFFF; border-radius: 20px; padding: 18px; height: 190px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; opacity: {{ cardOpacity }}">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 16px; font-weight: 600; letter-spacing: 0.4em">AIO</span>
+      <span style="font-size: 12px; font-weight: 600; background: #FFFFFF; color: #0A2A43; padding: 3px 10px; border-radius: 999px">{{ cardState }}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; color: #C9DCEA">Card balance</span>
+      <span style="font-size: 30px; font-weight: 600">{{ cardBal }}</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px; color: #E3EEF6"><span>AWA · {{ planName }}</span><span style="letter-spacing: 0.1em">•••• 7392</span></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button onClick="{{ toggleFreeze }}" style="height: 46px; border-radius: 999px; background: #FFFFFF; color: #0A2A43; font-weight: 600; font-size: 14px; text-align: center">{{ freezeLabel }}</button>
+    <button onClick="{{ showDetails }}" style="height: 46px; border-radius: 999px; background: #FFFFFF; color: #0A2A43; font-weight: 600; font-size: 14px; text-align: center">{{ detailsLabel }}</button>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 0">
+    <div style="font-size: 15px; font-weight: 600; padding: 8px 16px 2px">Top up the card</div>
+    <div style="font-size: 12px; color: #5A6B7A; padding: 0 16px 4px">The card spends in francs, at shops, online and abroad</div>
+    <sc-for list="{{ topSources }}" as="ts" hint-placeholder-count="5">
+      <button onClick="{{ ts.pick }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px; box-sizing: border-box">
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: {{ ts.bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none">{{ ts.badge }}</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ ts.name }}</span><span style="font-size: 12px; color: #5A6B7A">{{ ts.sub }}</span></span>
+        <span style="font-size: 12px; color: #0A2A43; background: #EAF1F7; padding: 4px 10px; border-radius: 999px; white-space: nowrap">{{ ts.fee }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px 0 8px">
+    <div style="font-size: 15px; font-weight: 600; padding: 0 16px 6px">Card payments</div>
+    <sc-for list="{{ cardTxs }}" as="ct" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 8px 16px">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 500">{{ ct.title }}</span><span style="font-size: 12px; color: #5A6B7A">{{ ct.sub }}</span></div>
+        <span style="font-size: 14px; font-weight: 600; color: {{ ct.color }}; white-space: nowrap">{{ ct.amount }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background: #DCE8F2; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 600">AIO Plus</span><span style="font-size: 13px; color: #3D5266">1,100 F a month</span></div>
+    <span style="font-size: 13px; color: #3D5266; line-height: 1.45">No card fee abroad, higher limits, and crypto conversions at 0.75% instead of 1%. Stop any month.</span>
+    <button onClick="{{ togglePlus }}" style="height: 44px; border-radius: 999px; background: {{ plusBg }}; color: {{ plusFg }}; font-weight: 600; font-size: 14px; text-align: center">{{ plusLabel }}</button>
+  </div>
 </div>
 </sc-if>
 
@@ -157,8 +271,8 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 <div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 14px">
   <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Get paid</h1>
   <div style="background: #0A2A43; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-    <span style="font-size: 18px; font-weight: 600; line-height: 1.35">Buyers pay in their own currency. You get paid in minutes.</span>
-    <span style="font-size: 13px; color: #C9DCEA; line-height: 1.5">Ariary, naira, cedis or euros cross as XOFC or USDT and land in your account as XOFC, convertible to CFA francs at any time.</span>
+    <span style="font-size: 18px; font-weight: 600; line-height: 1.35">Buyers pay in their own currency. Francs arrive in minutes.</span>
+    <span style="font-size: 13px; color: #C9DCEA; line-height: 1.5">Ariary, naira, cedis, euros or crypto: they travel as EURC behind the screen and land in your account as CFA francs, at any hour.</span>
     <div style="background: #133C5C; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
       <div style="display: flex; flex-direction: column; gap: 2px">
         <span style="font-size: 12px; color: #A9C6DC">Your payment code</span>
@@ -170,7 +284,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 0">
     <div style="font-size: 15px; font-weight: 600; padding: 8px 16px">Incoming</div>
-    <sc-for list="{{ incoming }}" as="inc" hint-placeholder-count="1">
+    <sc-for list="{{ incoming }}" as="inc" hint-placeholder-count="2">
       <button onClick="{{ inc.open }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px; box-sizing: border-box">
         <span style="width: 44px; height: 44px; border-radius: 50%; background: {{ inc.bg }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none">{{ inc.badge }}</span>
         <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
@@ -186,35 +300,35 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
     <span style="font-size: 15px; font-weight: 600">When money arrives</span>
-    <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Crosses the border as</span><span style="font-weight: 600">{{ railName }}</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Travels as</span><span style="font-weight: 600">EURC, behind the screen</span></div>
     <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Lands in</span><span style="font-weight: 600">{{ intoName }}</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Auto-save 10%</span><span style="font-weight: 600">{{ autoSaveName }}</span></div>
     <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Invest on arrival (optional)</span><span style="font-weight: 600">{{ autoName }}</span></div>
     <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5">Change these on each payment. Every payment gets an SMS receipt.</span>
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-    <div style="display: flex; align-items: center; gap: 10px">
-      <span style="width: 36px; height: 36px; border-radius: 50%; background: #1C5A85; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none">X</span>
-      <span style="font-size: 15px; font-weight: 600">How XOFC holds at 1 franc</span>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: #3D5266">
-      <span>Every XOFC is backed by one franc held in reserve, kept apart from Agapé's own money.</span>
-      <span>The reserve sits mostly in UEMOA government bills, with the rest in cash at partner banks.</span>
-      <span>Redeem 1 XOFC for 1 franc at any time. Reserves are checked daily and audited every year.</span>
-    </div>
+    <span style="font-size: 15px; font-weight: 600">How your money is kept safe</span>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: #3D5266"><span style="width: 24px; height: 24px; border-radius: 50%; background: #2F80A8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none">B</span><span><b style="color: #0E1B26">Your francs</b> are held 1:1 at our partner bank, recorded as tokens on its own ledger, in cash and short UEMOA bills.</span></div>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: #3D5266"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none">A</span><span><b style="color: #0E1B26">Cover money</b> is held by the insurer in UEMOA bills and pays claims only, never from your balance.</span></div>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: #3D5266"><span style="width: 24px; height: 24px; border-radius: 50%; background: #8EC3E6; color: #0A2A43; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none">C</span><span><b style="color: #0E1B26">AIO's own money</b> is kept apart. AIO never touches your francs; the three never mix.</span></div>
   </div>
   <div style="background: #DCE8F2; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
     <span style="font-size: 15px; font-weight: 600">How it works</span>
-    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">1</span><span>The buyer pays in ariary, naira or cedis, by bank or mobile money, using your code.</span></div>
-    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">2</span><span>It crosses the border as XOFC or USDT, in minutes.</span></div>
-    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">3</span><span>It lands in your account as XOFC: convert it to CFA francs 1 for 1 whenever you like. If you choose, part is invested on arrival.</span></div>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">1</span><span>The buyer pays in ariary, by bank or mobile money, using your code. A client can also pay in crypto.</span></div>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">2</span><span>It becomes EURC behind the screen and crosses in minutes, with no correspondent banks and no cut-off hours.</span></div>
+    <div style="display: flex; gap: 10px; font-size: 13px; line-height: 1.45"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0A2A43; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">3</span><span>It lands in your account as CFA francs. If you choose, part is saved or invested on arrival.</span></div>
   </div>
 </div>
 </sc-if>
 
-<!-- SAVINGS -->
+<!-- GROW: SAVINGS -->
 <sc-if value="{{ isSave }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 14px">
-  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Savings</h1>
+  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Grow</h1>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+    <button onClick="{{ goSave }}" aria-pressed="true" style="height: 40px; border-radius: 10px; background: #0A2A43; color: #FFFFFF; font-size: 14px; font-weight: 600; text-align: center">Savings</button>
+    <button onClick="{{ goInvest }}" aria-pressed="false" style="height: 40px; border-radius: 10px; color: #0A2A43; font-size: 14px; font-weight: 600; text-align: center">Invest</button>
+  </div>
   <div style="background: #0A2A43; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 4px">
     <span style="font-size: 13px; color: #A9C6DC">Total saved · withdraw any time</span>
     <span style="font-size: 32px; font-weight: 600">{{ savTotal }}</span>
@@ -248,20 +362,34 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
   <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px">
     <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
       <span style="font-size: 15px; font-weight: 600">Auto-save</span>
-      <span style="font-size: 13px; color: #5A6B7A; line-height: 1.4">Put 10% of every payment you receive into XOFC savings</span>
+      <span style="font-size: 13px; color: #5A6B7A; line-height: 1.4">Put 10% of every payment you receive into franc savings</span>
     </div>
     <button onClick="{{ toggleAutoSave }}" aria-label="Auto-save" aria-pressed="{{ autoSave }}" style="width: 52px; height: 32px; border-radius: 16px; background: {{ autoBg }}; position: relative; flex: none">
       <span style="position: absolute; top: 4px; left: {{ autoKnob }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
     </button>
   </div>
-  <p style="margin: 0; font-size: 12px; color: #5A6B7A; line-height: 1.5">Interest is paid monthly in the same currency. Savings are held at the partner bank and in short-term UEMOA bills. Rates are indicative and can change.</p>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 15px; font-weight: 600">Round-ups into T-bills</span>
+      <span style="font-size: 13px; color: #5A6B7A; line-height: 1.4">Round up QR and card payments to the next 100 F. The spare change goes straight into UEMOA government bills.</span>
+      <span style="font-size: 12px; color: #1F5C3F; font-weight: 600">{{ roundTotal }}</span>
+    </div>
+    <button onClick="{{ toggleRound }}" aria-label="Round-ups" aria-pressed="{{ roundups }}" style="width: 52px; height: 32px; border-radius: 16px; background: {{ toggleBg }}; position: relative; flex: none">
+      <span style="position: absolute; top: 4px; left: {{ knobX }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
+    </button>
+  </div>
+  <p style="margin: 0; font-size: 12px; color: #5A6B7A; line-height: 1.5">Savings are held at the partner bank in short UEMOA government bills. Interest is paid monthly. Rates are indicative and can change.</p>
 </div>
 </sc-if>
 
-<!-- INVEST -->
+<!-- GROW: INVEST -->
 <sc-if value="{{ isInvest }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 14px">
-  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Invest</h1>
+  <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Grow</h1>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+    <button onClick="{{ goSave }}" aria-pressed="false" style="height: 40px; border-radius: 10px; color: #0A2A43; font-size: 14px; font-weight: 600; text-align: center">Savings</button>
+    <button onClick="{{ goInvest }}" aria-pressed="true" style="height: 40px; border-radius: 10px; background: #0A2A43; color: #FFFFFF; font-size: 14px; font-weight: 600; text-align: center">Invest</button>
+  </div>
   <div style="background: #0A2A43; color: #FFFFFF; border-radius: 20px; padding: 18px">
     <div style="font-size: 13px; color: #A9C6DC">Your investments · held in your name by a regulated custodian</div>
     <div style="font-size: 30px; font-weight: 600; margin-top: 4px">{{ invTotal }}</div>
@@ -288,14 +416,14 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       <span style="width: 50%; background: #0A2A43"></span><span style="width: 30%; background: #3E8FC4"></span><span style="width: 20%; background: #9CC6E3"></span>
     </div>
     <div style="display: flex; gap: 14px; font-size: 12px; color: #3D5266; flex-wrap: wrap">
-      <span>50% gold token</span><span>30% bitcoin</span><span>20% dollar savings</span>
+      <span>50% gold token</span><span>30% bitcoin</span><span>20% EURC</span>
     </div>
     <span style="font-size: 12px; color: #3D5266; line-height: 1.45">Optional: under Get paid, you can send a share of a payment here, or to BRVM, a bond fund or ETFs, as it arrives.</span>
     <button onClick="{{ startInvest }}" style="margin-top: 4px; height: 48px; border-radius: 999px; background: #0A2A43; color: #FFFFFF; font-weight: 600; font-size: 15px; text-align: center">Buy from 1,000 XOF</button>
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 0">
     <div style="font-size: 15px; font-weight: 600; padding: 8px 16px 2px">More ways to invest</div>
-    <div style="font-size: 12px; color: #5A6B7A; padding: 0 16px 4px">Beyond crypto: regional shares, funds and more</div>
+    <div style="font-size: 12px; color: #5A6B7A; padding: 0 16px 4px">Funds run by our partner asset manager, and more</div>
     <sc-for list="{{ products }}" as="pr" hint-placeholder-count="4">
       <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px">
         <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
@@ -318,16 +446,6 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
     <div style="height: 6px; background: #EAF1F7; border-radius: 3px; overflow: hidden"><div style="height: 6px; background: #3E8FC4; width: {{ coursePct }}"></div></div>
     <span style="font-size: 12px; color: #5A6B7A">Short lessons in French and Dioula before the first purchase</span>
   </div>
-  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px">
-    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
-      <span style="font-size: 15px; font-weight: 600">Round-ups</span>
-      <span style="font-size: 13px; color: #5A6B7A; line-height: 1.4">Round up QR payments to the next 100 XOF. The spare change goes straight into UEMOA government bills, the same kind of bills that back XOFC.</span>
-      <span style="font-size: 12px; color: #1F5C3F; font-weight: 600">{{ roundTotal }}</span>
-    </div>
-    <button onClick="{{ toggleRound }}" aria-label="Round-ups" aria-pressed="{{ roundups }}" style="width: 52px; height: 32px; border-radius: 16px; background: {{ toggleBg }}; position: relative; flex: none">
-      <span style="position: absolute; top: 4px; left: {{ knobX }}; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span>
-    </button>
-  </div>
   <p style="margin: 0; font-size: 12px; color: #5A6B7A; line-height: 1.5">Risk profile: cautious, up to 50,000 XOF a month. Investing can lose value; assets are held in your own name.</p>
 </div>
 </sc-if>
@@ -341,7 +459,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       <span style="font-size: 17px; font-weight: 600">Crop cover · full year</span>
       <span style="font-size: 12px; background: #8EC3E6; color: #0A2A43; padding: 4px 10px; border-radius: 999px; font-weight: 600">Active</span>
     </div>
-    <span style="font-size: 13px; color: #A9C6DC">Cocoa, 1.2 ha · rain shortfall and yield loss · full-year policy, July 2026 to June 2027, paid monthly</span>
+    <span style="font-size: 13px; color: #A9C6DC">Cocoa, 1.2 ha · rain shortfall and yield loss · group policy for Coop Bouaké, July 2026 to June 2027, paid monthly</span>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
       <div style="background: #133C5C; border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: #A9C6DC">Sum insured</div><div style="font-size: 16px; font-weight: 600; margin-top: 2px">1,500,000 XOF</div></div>
       <div style="background: #133C5C; border-radius: 14px; padding: 12px"><div style="font-size: 12px; color: #A9C6DC">Premium</div><div style="font-size: 16px; font-weight: 600; margin-top: 2px">8,400 XOF a month</div><div style="font-size: 12px; color: #A9C6DC; margin-top: 2px">100,800 XOF a year</div></div>
@@ -358,7 +476,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A9C6DC">Next payment</span><span style="font-weight: 600">{{ nextPrem }}</span></div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px">
         <span style="color: #A9C6DC">Auto-pay from</span>
-        <span style="font-weight: 600">CFA francs (XOF) balance</span>
+        <span style="font-weight: 600">CFA francs balance</span>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
@@ -370,15 +488,15 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
     <span style="font-size: 15px; font-weight: 600">How monthly cover works</span>
     <span style="font-size: 13px; line-height: 1.45; color: #3D5266">One policy covers the full year. You pay it in 12 equal parts of 8,400 XOF, not in one big sum at planting time.</span>
     <span style="font-size: 13px; line-height: 1.45; color: #3D5266">Rainy months carry more risk. The price is set on the whole year and spread evenly, so you pay the same 8,400 XOF in every month, dry or rainy.</span>
-    <span style="font-size: 13px; line-height: 1.45; color: #3D5266">Premiums are paid in CFA francs (XOF), automatically on the 2nd. Claims and any surplus are paid out in XOFC, which you can convert to CFA francs 1 for 1. Miss one? You have 15 days' grace and stay covered.</span>
+    <span style="font-size: 13px; line-height: 1.45; color: #3D5266">Premiums are taken from your CFA francs on the 2nd. Claims are paid in francs from the insurer's reserves, never from your balance. Miss one? You have 15 days' grace and stay covered.</span>
     <span style="font-size: 13px; line-height: 1.45; color: #3D5266">A new policy pays claims after the first 3 monthly payments, so no one joins only just before the rains. Renews each July; change or stop it at renewal.</span>
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
     <span style="font-size: 15px; font-weight: 600">Your cover pool</span>
     <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Policyholders in the pool</span><span style="font-weight: 600">20,000</span></div>
     <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Premiums into the pool</span><span style="font-weight: 600">$300,000 a month</span></div>
-    <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Surplus bonus, last year</span><span style="font-weight: 600; color: #1F7A4D">+1,260 XOFC</span></div>
-    <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5">Fully managed by Agapé. Premiums arrive every month, so the pool fills steadily before the rains. In a good year, part of the surplus may be returned to you in XOFC, convertible to CFA francs. Premiums are fixed: you are never asked for more in a bad month or a bad year.</span>
+    <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5A6B7A">Surplus bonus, last year</span><span style="font-weight: 600; color: #1F7A4D">+1,260 XOF</span></div>
+    <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5">Participative cover, issued by our partner insurer and run for you by AIO. In a good year, part of the surplus is returned to you in francs. Premiums are fixed: you are never asked for more in a bad month or a bad year.</span>
   </div>
   <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 0">
     <div style="font-size: 15px; font-weight: 600; padding: 8px 16px">Add a cover</div>
@@ -410,34 +528,26 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
     </sc-for>
   </div>
   <button onClick="{{ submitClaim }}" disabled="{{ noClaim }}" style="height: 52px; border-radius: 999px; background: #0A2A43; color: #FFFFFF; font-weight: 600; font-size: 16px; text-align: center; opacity: {{ claimOpacity }}">Submit claim</button>
-  <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5; text-align: center">Your cooperative agent confirms the loss. Claims are paid in XOFC, which you can convert to CFA francs at any time, 1 for 1.</span>
+  <span style="font-size: 12px; color: #5A6B7A; line-height: 1.5; text-align: center">Your cooperative agent confirms the loss. The claim is paid in CFA francs from the insurer's reserves, never from your balance.</span>
 </div>
 </sc-if>
 
-<!-- RECEIVE from Madagascar -->
+<!-- RECEIVE -->
 <sc-if value="{{ isReceive }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
   <div style="display: flex; align-items: center; gap: 12px">
     <button onClick="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
-    <h1 style="margin: 0; font-size: 20px; font-weight: 700">Get paid from Madagascar</h1>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">{{ rcvTitle }}</h1>
   </div>
   <div style="background: #0A2A43; color: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-    <span style="font-size: 12px; color: #A9C6DC">Rakoto · cocoa buyer, Toamasina</span>
-    <span style="font-size: 28px; font-weight: 600">2,700,000 MGA</span>
-    <span style="font-size: 13px; color: #C9DCEA">Your share of the sale: 600 kg, weighed and confirmed by SMS</span>
+    <span style="font-size: 12px; color: #A9C6DC">{{ rcvWho }}</span>
+    <span style="font-size: 28px; font-weight: 600">{{ rcvAmount }}</span>
+    <span style="font-size: 13px; color: #C9DCEA">{{ rcvWhat }}</span>
   </div>
   <div style="display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 13px; font-weight: 600">The ariary cross the border as</span>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Lands in</span><span style="font-size: 12px; color: #5A6B7A">Francs have the lowest fee</span></div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <sc-for list="{{ rails }}" as="rl" hint-placeholder-count="2">
-        <button onClick="{{ rl.pick }}" aria-pressed="{{ rl.on }}" style="border-radius: 14px; padding: 10px 12px; background: {{ rl.bg }}; color: {{ rl.fg }}; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ rl.label }}</span><span style="font-size: 11px; opacity: 0.85">{{ rl.sub }}</span></button>
-      </sc-for>
-    </div>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Lands in</span><span style="font-size: 12px; color: #5A6B7A">XOFC has the lowest fee · converts 1 for 1</span></div>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-      <sc-for list="{{ intoList }}" as="it" hint-placeholder-count="3">
+      <sc-for list="{{ intoList }}" as="it" hint-placeholder-count="2">
         <button onClick="{{ it.pick }}" aria-pressed="{{ it.on }}" style="height: 44px; border-radius: 12px; background: {{ it.bg }}; color: {{ it.fg }}; font-size: 13px; font-weight: 600; text-align: center">{{ it.label }}</button>
       </sc-for>
     </div>
@@ -469,44 +579,29 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 </div>
 </sc-if>
 
-<!-- AMOUNT (exchange, send, invest, cash out) -->
+<!-- AMOUNT -->
 <sc-if value="{{ isAmount }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
   <div style="display: flex; align-items: center; gap: 12px">
     <button onClick="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B26" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
     <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
       <h1 style="margin: 0; font-size: 20px; font-weight: 700">{{ amtTitle }}</h1>
-      <sc-if value="{{ isSend }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5A6B7A">{{ rcpSub }}</span></sc-if>
+      <span style="font-size: 13px; color: #5A6B7A">{{ amtSub }}</span>
     </div>
   </div>
 
   <sc-if value="{{ isEx }}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; align-items: center; gap: 8px">
       <button onClick="{{ cycleFrom }}" style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5A6B7A">From · tap to change</span><span style="font-size: 16px; font-weight: 600">{{ exFrom }}</span></button>
-      <button onClick="{{ swap }}" aria-label="Swap currencies" style="width: 44px; height: 44px; border-radius: 50%; background: #0A2A43; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"></path><path d="M20 16H6l4 4"></path></svg></button>
+      <button onClick="{{ swap }}" aria-label="Swap" style="width: 44px; height: 44px; border-radius: 50%; background: #0A2A43; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"></path><path d="M20 16H6l4 4"></path></svg></button>
       <button onClick="{{ cycleTo }}" style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5A6B7A">To · tap to change</span><span style="font-size: 16px; font-weight: 600">{{ exTo }}</span></button>
     </div>
   </sc-if>
-  <sc-if value="{{ isSend }}" hint-placeholder-val="{{ false }}">
-    <div style="display: grid; grid-template-columns: {{ selCols }}; gap: 8px">
-      <div style="display: flex; align-items: center; gap: 8px">
-        <span style="font-size: 12px; color: #5A6B7A; width: 40px; flex: none">From</span>
-        <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 12px; padding: 3px">
-          <sc-for list="{{ sendCurList }}" as="sc" hint-placeholder-count="2">
-            <button onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height: 36px; border-radius: 9px; background: {{ sc.bg }}; color: {{ sc.fg }}; font-size: 13px; font-weight: 600; text-align: center">{{ sc.label }}</button>
-          </sc-for>
-        </div>
-      </div>
-      <sc-if value="{{ showRail }}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; align-items: center; gap: 8px">
-          <span style="font-size: 12px; color: #5A6B7A; width: 40px; flex: none">Route</span>
-          <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 12px; padding: 3px">
-            <sc-for list="{{ sendRails }}" as="rl" hint-placeholder-count="3">
-              <button onClick="{{ rl.pick }}" aria-pressed="{{ rl.on }}" style="height: 36px; border-radius: 9px; background: {{ rl.bg }}; color: {{ rl.fg }}; font-size: 13px; font-weight: 600; text-align: center">{{ rl.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-      </sc-if>
+  <sc-if value="{{ isTop }}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 12px; padding: 3px">
+      <sc-for list="{{ topChips }}" as="tc" hint-placeholder-count="4">
+        <button onClick="{{ tc.pick }}" aria-pressed="{{ tc.on }}" style="height: 38px; border-radius: 9px; background: {{ tc.bg }}; color: {{ tc.fg }}; font-size: 12px; font-weight: 600; text-align: center">{{ tc.label }}</button>
+      </sc-for>
     </div>
   </sc-if>
   <sc-if value="{{ isInv }}" hint-placeholder-val="{{ false }}">
@@ -532,9 +627,6 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
       </div>
     </div>
   </sc-if>
-  <sc-if value="{{ isCash }}" hint-placeholder-val="{{ false }}">
-    <div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Koné Services · partner agent</span><span style="font-size: 12px; color: #5A6B7A">Marché de Bouaké · 300 m · open until 19:00</span></div>
-  </sc-if>
 
   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 0 0">
     <span style="font-size: {{ amtSize }}; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">{{ amtDisplay }}</span>
@@ -551,7 +643,7 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 
 <!-- DONE -->
 <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="padding: 56px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
   <span style="width: 72px; height: 72px; border-radius: 50%; background: #0A2A43; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
   <h1 style="margin: 0; font-size: 26px; font-weight: 700">{{ doneTitle }}</h1>
   <p style="margin: 0; font-size: 15px; color: #3D5266; line-height: 1.5">{{ doneSub }}</p>
@@ -596,8 +688,8 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 
 <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 0 24px 28px; flex: none; display: flex; flex-direction: column; gap: 10px">
-  <sc-if value="{{ hasConvert }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ convertNow }}" style="width: 100%; height: 54px; border-radius: 999px; background: #DCE8F2; color: #0A2A43; font-weight: 600; font-size: 16px; text-align: center">{{ convertLabel }}</button>
+  <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ doneNext }}" style="width: 100%; height: 54px; border-radius: 999px; background: #DCE8F2; color: #0A2A43; font-weight: 600; font-size: 16px; text-align: center">{{ doneNextLabel }}</button>
   </sc-if>
   <button onClick="{{ goHome }}" style="width: 100%; height: 54px; border-radius: 999px; background: #0A2A43; color: #FFFFFF; font-weight: 600; font-size: 16px; text-align: center">Done</button>
 </div>
@@ -605,13 +697,14 @@ body{background:#F2F5F8;-webkit-tap-highlight-color:transparent;overscroll-behav
 
 <!-- TAB BAR -->
 <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
-<nav style="flex: none; min-height: 74px; padding-bottom: env(safe-area-inset-bottom); background: #FFFFFF; border-top: 1px solid #E3E9EE; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: 6px">
-  <button onClick="{{ goHome }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabHome }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path></svg><span style="font-size: 11px; font-weight: 600">Home</span></button>
-  <button onClick="{{ goPay }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabPay }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg><span style="font-size: 11px; font-weight: 600">Pay</span></button>
-  <button onClick="{{ goGetPaid }}" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; color: {{ tabGetPaid }}; padding-bottom: 14px"><span style="width: 52px; height: 52px; margin-top: -22px; border-radius: 50%; background: #0A2A43; border: 4px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"></path><path d="m7 9 5 5 5-5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span><span style="font-size: 11px; font-weight: 700">Get paid</span></button>
-  <button onClick="{{ goSave }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabSave }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="12" cy="12.5" r="3.5"></circle><path d="M12 9v1M7 20v1.5M17 20v1.5"></path></svg><span style="font-size: 11px; font-weight: 600">Savings</span></button>
-  <button onClick="{{ goInvest }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabInvest }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path></svg><span style="font-size: 11px; font-weight: 600">Invest</span></button>
-  <button onClick="{{ goCover }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabCover }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"></path><path d="M12 12v7a2 2 0 0 0 4 0"></path></svg><span style="font-size: 11px; font-weight: 600">Cover</span></button>
+<nav style="flex: none; min-height: 74px; padding-bottom: env(safe-area-inset-bottom); background: #FFFFFF; border-top: 1px solid #E3E9EE; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-bottom: 6px">
+  <button onClick="{{ goHome }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabHome }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path></svg><span style="font-size: 10px; font-weight: 600">Home</span></button>
+  <button onClick="{{ goPay }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabPay }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg><span style="font-size: 10px; font-weight: 600">Pay</span></button>
+  <button onClick="{{ goConvert }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabConvert }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"></path><path d="M20 16H6l4 4"></path></svg><span style="font-size: 10px; font-weight: 600">Convert</span></button>
+  <button onClick="{{ goGetPaid }}" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; color: {{ tabGetPaid }}; padding-bottom: 14px"><span style="width: 50px; height: 50px; margin-top: -22px; border-radius: 50%; background: #0A2A43; border: 4px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"></path><path d="m7 9 5 5 5-5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span><span style="font-size: 10px; font-weight: 700; white-space: nowrap">Get paid</span></button>
+  <button onClick="{{ goCard }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabCard }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M2 10h20"></path></svg><span style="font-size: 10px; font-weight: 600">Card</span></button>
+  <button onClick="{{ goSave }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabGrow }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg><span style="font-size: 10px; font-weight: 600">Grow</span></button>
+  <button onClick="{{ goCover }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ tabCover }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"></path><path d="M12 12v7a2 2 0 0 0 4 0"></path></svg><span style="font-size: 10px; font-weight: 600">Cover</span></button>
 </nav>
 </sc-if>
 </div>
@@ -630,46 +723,66 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.CUR = {
-      XOF: { name: 'CFA franc', usd: 1 / 560, dec: 0, badge: 'F', bg: '#0A2A43' },
-      XOFC: { name: 'CFA Digital', sub: 'XOFC · 1 XOFC = 1 franc', usd: 1 / 560, dec: 0, badge: 'X', bg: '#1C5A85' },
-      USDT: { name: 'Digital dollar', usd: 1, dec: 2, badge: '$', bg: '#2F80A8' },
-      EUR: { name: 'Euro', usd: 655.957 / 560, dec: 2, badge: '€', bg: '#4F7FA6' },
+      XOF: { name: 'CFA francs', sub: 'Tokenised 1:1 at the partner bank', usd: 1 / 560, dec: 0, badge: 'F', bg: '#0A2A43' },
+      EURC: { name: 'Digital euro', sub: 'EURC · 1 EURC = 655.957 F', usd: 655.957 / 560, dec: 2, badge: '€', bg: '#2F80A8' },
+      BTC: { name: 'Bitcoin', sub: 'Crypto · price moves', usd: 95000, dec: 6, badge: '₿', bg: '#C77D1A' },
+      ETH: { name: 'Ether', sub: 'Crypto · price moves', usd: 3500, dec: 4, badge: 'Ξ', bg: '#5B6BA8' },
       MGA: { name: 'Malagasy ariary', usd: 1 / 4500, dec: 0, badge: 'Ar', bg: '#5E6F7E' }
     };
-    this.CODES = ['XOF', 'XOFC', 'USDT', 'EUR', 'MGA'];
+    this.CODES = ['XOF', 'EURC', 'BTC', 'ETH'];
+    this.CRYPTO = ['BTC', 'ETH'];
     this.PROD = {
-      crypto: { name: 'Crypto starter basket', short: 'Crypto', sub: '50% gold token, 30% bitcoin, 20% USDT', fee: 0.015, min: 1000 },
+      crypto: { name: 'Crypto starter basket', short: 'Crypto', sub: '50% gold token, 30% bitcoin, 20% EURC', fee: 0.015, min: 1000 },
       brvm: { name: 'BRVM shares', short: 'BRVM', sub: 'Listed West African companies on the regional exchange in Abidjan', fee: 0.01, min: 5000, key: 'BRVM' },
-      fund: { name: 'UEMOA bond fund', short: 'Bond fund', sub: 'Mostly UEMOA government bills and bonds', fee: 0.0075, min: 5000, key: 'FUND' },
-      etf: { name: 'Global ETFs', short: 'ETFs', sub: 'World shares and gold, held in dollars', fee: 0.01, min: 5000, key: 'ETF' },
+      fund: { name: 'UEMOA bond fund', short: 'Bond fund', sub: 'Mostly UEMOA government bills and bonds, run by our partner asset manager', fee: 0.0075, min: 5000, key: 'FUND' },
+      etf: { name: 'Global ETFs', short: 'ETFs', sub: 'World shares and gold', fee: 0.01, min: 5000, key: 'ETF' },
       private: { name: 'Private markets', short: 'Private', sub: 'Agribusiness and infrastructure deals, for select investors after a profile check', fee: 0.02, min: 500000, select: true }
     };
-    this.HOLD = { GOLD: ['Gold token', '1 token = 1 g of gold', 0.015], BTC: ['Bitcoin', 'Price moves every day', 0.015], USD: ['Dollar savings', 'USDT fund', 0.015], BRVM: ['BRVM shares', 'Regional stock exchange', 0.01], FUND: ['UEMOA bond fund', 'Government bills and bonds', 0.0075], ETF: ['Global ETFs', 'World shares and gold', 0.01], BILLS: ['UEMOA bills', 'Short-term government bills · from round-ups', 0.005] };
-    this.RATES = { XOF: { gross: 0.045, fee: 0.01 }, XOFC: { gross: 0.04, fee: 0.01 } };
+    this.HOLD = { GOLD: ['Gold token', '1 token = 1 g of gold', 0.015], BTC: ['Bitcoin', 'Price moves every day', 0.015], EUR: ['Euro savings', 'EURC', 0.015], BRVM: ['BRVM shares', 'Regional stock exchange', 0.01], FUND: ['UEMOA bond fund', 'Government bills and bonds', 0.0075], ETF: ['Global ETFs', 'World shares and gold', 0.01] };
+    this.RATES = { XOF: { gross: 0.045, fee: 0.01 }, EURC: { gross: 0.02, fee: 0.005 } };
+    this.TOP = {
+      XOF: { name: 'From CFA francs', sub: 'Instant', fee: 0, badge: 'F', bg: '#0A2A43', chip: 'Francs' },
+      EURC: { name: 'From EURC', sub: 'At the fixed euro rate', fee: 0.005, badge: '€', bg: '#2F80A8', chip: 'EURC' },
+      BTC: { name: 'From crypto', sub: 'Bitcoin or ether, sold for francs', fee: 0.01, badge: '₿', bg: '#C77D1A', chip: 'Crypto' },
+      momo: { name: 'From mobile money', sub: 'Your wallet · +225 07 •• •• 42', fee: 0.005, badge: 'MM', bg: '#5E6F7E', chip: 'Mobile' }
+    };
     this.RCP = [
       { id: 'kouadio', name: 'Kouadio Yao', sub: 'Member · Coop Bouaké', initials: 'KY', bg: '#0A2A43', fee: 0, feeTag: 'Free', cur: 'XOF' },
-      { id: 'rakoto', name: 'Rakoto', sub: 'Antananarivo · not on Agapé yet', initials: 'R', bg: '#2F80A8', fee: 0.01, feeTag: 'Invite + send', cur: 'MGA' },
+      { id: 'rakoto', name: 'Rakoto', sub: 'Supplier, Antananarivo · not on AIO yet', initials: 'R', bg: '#2F80A8', fee: 0.01, feeTag: '1% · minutes', cur: 'MGA' },
       { id: 'fatou', name: 'Fatou Diop', sub: 'Dakar · member', initials: 'FD', bg: '#4F7FA6', fee: 0, feeTag: 'Free', cur: 'XOF' },
-      { id: 'om', name: 'Orange Money', sub: 'Your wallet · +225 07 •• •• 42', initials: 'OM', bg: '#5E6F7E', fee: 0.005, feeTag: '0.5% fee', cur: 'XOF' }
+      { id: 'om', name: 'Mobile money', sub: 'Your wallet · +225 07 •• •• 42', initials: 'MM', bg: '#5E6F7E', fee: 0.005, feeTag: '0.5% fee', cur: 'XOF' }
     ];
+    this.PAYERS = {
+      rakoto: { title: 'Get paid from Madagascar', who: 'Rakoto · cocoa buyer, Toamasina', amount: '2,700,000 MGA', what: 'Your share of the sale: 600 kg, weighed and confirmed by SMS', usd: 2700000 / 4500, fee: 0.005, feeName: 'Transfer fee 0.5%', badge: 'Ar', bg: '#2F80A8', inName: 'Rakoto', inSub: 'Cocoa buyer, Toamasina · pays in ariary', tx: 'Cocoa sale · Rakoto', txSub: 'paid in ariary, landed in francs' },
+      crypto: { title: 'Get paid in crypto', who: 'Amara · cocoa trader, Dubai', amount: '0.0035 BTC', what: 'Advance on next month\'s delivery, paid to your code', usd: 0.0035 * 95000, fee: 0.01, feeName: 'Conversion fee 1%', badge: '₿', bg: '#C77D1A', inName: 'Amara', inSub: 'Cocoa trader, Dubai · pays in crypto', tx: 'Advance · Amara', txSub: 'paid in bitcoin, landed in francs' }
+    };
     this.state = {
       screen: 'home', from: 'home', mode: 'exchange', amt: '', hide: false,
-      bal: { XOF: 412000, XOFC: 56000, USDT: 310, EUR: 120, MGA: 400000 },
-      rail: 'XOFC', into: 'XOFC', autoInv: 0, arrivalProd: 'crypto', invProduct: 'crypto', privReq: false, sendCur: 'XOF', sendRail: 'XOFC', payer: 'kouadio', sav: { XOF: 150000, XOFC: 80000 }, savePot: 'XOFC', autoSave: false, shared: false, rakotoPaid: false, requests: [],
-      inv: { GOLD: 22100, BTC: 38400, USD: 0, BRVM: 0, FUND: 0, ETF: 0, BILLS: 4850 },
-      exFrom: 'XOF', exTo: 'USDT', to: 'kouadio',
-      lesson: 2, roundups: true, requested: {}, premSrc: 'XOF', paidAhead: 0, claimType: '', done: null, seq: 0,
+      bal: { XOF: 412000, EURC: 180, BTC: 0.0021, ETH: 0.06, MGA: 0 },
+      card: 25000, frozen: false, details: false, plus: false, topSrc: 'XOF', copied: false, autoLand: false,
+      payFrom: 'rakoto', paid: { rakoto: false, crypto: false },
+      into: 'XOF', autoInv: 0, arrivalProd: 'crypto', invProduct: 'crypto', privReq: false, payer: 'kouadio',
+      sav: { XOF: 230000, EURC: 120 }, savePot: 'XOF', autoSave: true, shared: false, requests: [],
+      inv: { GOLD: 22100, BTC: 38400, EUR: 0, BRVM: 0, FUND: 0, ETF: 0 }, bills: 4850,
+      exFrom: 'BTC', exTo: 'XOF', to: 'kouadio',
+      lesson: 2, roundups: true, requested: {}, paidAhead: 0, claimType: '', done: null,
+      cardTx: [
+        { t: 'Supermarché, Bouaké', s: '18 Dec · in store', a: -12500 },
+        { t: 'Online shop, Paris', s: '15 Dec · 20.00 EUR at 655.957, no FX fee', a: -13119 },
+        { t: 'Top up from CFA francs', s: '14 Dec · instant', a: 50000 }
+      ],
       tx: [
-        { t: 'Cocoa sale · buyer in Toamasina', s: 'Yesterday · paid in ariary, landed as XOFC', a: 336000, c: 'XOFC' },
-        { t: 'Surplus bonus · Agapé cover pool', s: '14 Dec · good year, paid in XOFC', a: 1260, c: 'XOFC' },
-        { t: 'Crop cover · December premium', s: '2 Dec · monthly auto-pay in XOF', a: -8400, c: 'XOF' },
-        { t: 'Round-ups · UEMOA bills', s: '1 Dec · spare change into government bills', a: -350, c: 'XOF' }
+        { t: 'Cocoa sale · buyer in Toamasina', s: 'Yesterday · paid in ariary, landed in francs', a: 334320, c: 'XOF' },
+        { t: 'Card · Supermarché, Bouaké', s: '18 Dec · paid by card', a: -12500, c: 'XOF' },
+        { t: 'Surplus bonus · cover pool', s: '14 Dec · good year, paid in francs', a: 1260, c: 'XOF' },
+        { t: 'Crop cover · December premium', s: '2 Dec · monthly auto-pay', a: -8400, c: 'XOF' },
+        { t: 'Round-ups · T-bills', s: '1 Dec · spare change into government bills', a: -350, c: 'XOF' }
       ]
     };
   }
   addInv(inv, p, n) {
     const out = Object.assign({}, inv);
-    if (p === 'crypto') { out.GOLD += n * 0.5; out.BTC += n * 0.3; out.USD += n * 0.2; }
+    if (p === 'crypto') { out.GOLD += n * 0.5; out.BTC += n * 0.3; out.EUR += n * 0.2; }
     else out[this.PROD[p].key] += n;
     return out;
   }
@@ -677,56 +790,83 @@ class Component extends DCLogic {
     const d = this.CUR[c].dec;
     return Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' ' + c;
   }
+  ff(n) { return Math.round(Math.abs(n)).toLocaleString('en-US') + ' F'; }
   usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  toXof(n, c) { return n * this.CUR[c].usd / this.CUR.XOF.usd; }
   go(screen) { this.setState({ screen: screen, amt: '' }); }
   startAmount(mode, extra) { this.setState(Object.assign({ screen: 'amount', mode: mode, amt: '', from: this.state.screen }, extra || {})); }
   addTx(tx, t, s, a, c) { return [{ t: t, s: s, a: a, c: c }].concat(tx); }
+  cryptoFee() { return this.state.plus ? 0.0075 : 0.01; }
+  amtCur() {
+    const s = this.state;
+    if (s.mode === 'exchange') return s.exFrom;
+    if (s.mode === 'saveIn' || s.mode === 'saveOut') return s.savePot;
+    if (s.mode === 'topup') return s.topSrc === 'momo' ? 'XOF' : s.topSrc;
+    return 'XOF';
+  }
+  pct(r) { return (Math.round(r * 10000) / 100) + '%'; }
   quoteFor() {
     const s = this.state, C = this.CUR;
     const n = parseFloat(s.amt) || 0;
-    let cur = 'XOF', fee = 0, lines = [], extra = {};
+    let cur = this.amtCur(), fee = 0, lines = [], extra = {}, fromBal = true;
     if (s.mode === 'exchange') {
-      cur = s.exFrom;
-      const mint = (s.exFrom === 'XOF' && s.exTo === 'XOFC') || (s.exFrom === 'XOFC' && s.exTo === 'XOF');
-      const feeRate = mint ? 0.002 : 0.003;
+      const crypto = this.CRYPTO.includes(s.exFrom) || this.CRYPTO.includes(s.exTo);
+      const feeRate = crypto ? this.cryptoFee() : 0.005;
       fee = n * feeRate;
       const get = (n - fee) * C[s.exFrom].usd / C[s.exTo].usd;
-      const rate = C[s.exTo].usd / C[s.exFrom].usd;
+      const big = C[s.exFrom].usd >= C[s.exTo].usd ? s.exFrom : s.exTo, small = big === s.exFrom ? s.exTo : s.exFrom;
+      const rate = C[big].usd / C[small].usd;
       lines = [
         { k: 'You get', v: '≈ ' + this.fmt(get, s.exTo) },
-        { k: 'Rate', v: '1 ' + s.exTo + ' = ' + rate.toLocaleString('en-US', { maximumFractionDigits: rate < 10 ? 4 : 2 }) + ' ' + s.exFrom },
-        { k: mint ? (s.exTo === 'XOFC' ? 'Mint fee 0.2%' : 'Redeem fee 0.2%') : 'Fee 0.3%', v: this.fmt(fee, cur) }
+        { k: 'Rate', v: '1 ' + big + ' = ' + rate.toLocaleString('en-US', { maximumFractionDigits: rate < 1000 ? 3 : 0 }) + ' ' + small },
+        { k: 'Fee ' + this.pct(feeRate) + (crypto && s.plus ? ' with Plus' : ''), v: this.fmt(fee, cur) }
       ];
-      extra.get = get;
+      extra.get = get; extra.crypto = crypto;
     } else if (s.mode === 'send') {
       const r = this.RCP.find((x) => x.id === s.to);
-      cur = s.sendCur;
       const abroad = r.cur === 'MGA';
-      const feeRate = abroad ? { XOFC: 0.01, USDT: 0.015, MGA: 0.025 }[s.sendRail] : r.fee;
-      fee = Math.round(n * feeRate);
+      fee = Math.round(n * r.fee);
       const fx = 0.005;
-      const recv = abroad ? n * C[cur].usd * (1 - fx) / C.MGA.usd : n;
-      const toCur = abroad ? 'MGA' : (r.id === 'om' ? 'XOF' : cur);
+      const recv = abroad ? n * C.XOF.usd * (1 - fx) / C.MGA.usd : n;
       const name = r.name.split(' ')[0];
       lines = abroad ? [
-        { k: name + ' receives', v: this.fmt(recv, 'MGA') },
-        { k: 'Transfer fee ' + (feeRate * 100) + '%', v: this.fmt(fee, cur) },
-        { k: 'Rate (0.5% margin)', v: '1 ' + cur + ' = ' + (C[cur].usd * (1 - fx) / C.MGA.usd).toFixed(3) + ' MGA' },
-        { k: 'Route', v: s.sendRail === 'MGA' ? cur + ' → MGA directly' : cur + ' → ' + s.sendRail + ' → MGA' },
-        { k: 'Once he joins Agapé', v: 'Free, straight to his XOFC' }
+        { k: name + ' receives', v: '≈ ' + this.fmt(recv, 'MGA') },
+        { k: 'Transfer fee 1%', v: this.fmt(fee, 'XOF') },
+        { k: 'Rate (0.5% margin)', v: '1 XOF = ' + (C.XOF.usd * (1 - fx) / C.MGA.usd).toFixed(3) + ' MGA' },
+        { k: 'Route', v: 'Francs → EURC → ariary, in minutes' },
+        { k: 'Once he joins AIO', v: 'In seconds, 0.5% fee' }
       ] : [
-        { k: name + ' receives', v: this.fmt(recv, toCur) },
-        { k: 'Fee', v: fee ? this.fmt(fee, cur) : 'Free between members' },
+        { k: name + ' receives', v: this.fmt(recv, 'XOF') },
+        { k: 'Fee', v: fee ? this.fmt(fee, 'XOF') : 'Free between members' },
         { k: 'Arrives', v: 'In seconds' }
       ];
       extra.r = r; extra.recv = recv;
+    } else if (s.mode === 'qr') {
+      const ru = s.roundups && n > 0 ? (Math.ceil(n / 100) * 100 - n) : 0;
+      lines = [
+        { k: 'Paid to', v: 'Mama Adjoua · vegetables' },
+        { k: 'Fee', v: 'Free' },
+        { k: 'Round-up to T-bills', v: s.roundups ? this.fmt(ru, 'XOF') : 'Off' }
+      ];
+      fee = ru; extra.ru = ru;
+    } else if (s.mode === 'topup') {
+      const t = this.TOP[s.topSrc];
+      fee = n * t.fee;
+      const get = this.toXof(n - fee, cur);
+      if (s.topSrc === 'momo') fromBal = false;
+      lines = [
+        { k: 'Card receives', v: this.fmt(get, 'XOF') },
+        { k: t.fee ? 'Fee ' + this.pct(t.fee) : 'Fee', v: t.fee ? this.fmt(fee, cur) : 'Free' },
+        { k: 'Card balance after', v: this.fmt(s.card + get, 'XOF') }
+      ];
+      extra.get = get;
     } else if (s.mode === 'invest') {
       const pd = this.PROD[s.invProduct];
       const feeLine = { k: 'Management fee ' + (pd.fee * 100) + '% a year', v: '≈ ' + this.fmt(n * pd.fee, 'XOF') + ' a year' };
       lines = s.invProduct === 'crypto' ? [
         { k: 'Gold token', v: this.fmt(n * 0.5, 'XOF') },
         { k: 'Bitcoin', v: this.fmt(n * 0.3, 'XOF') },
-        { k: 'Dollar savings', v: this.fmt(n * 0.2, 'XOF') },
+        { k: 'Euro savings (EURC)', v: this.fmt(n * 0.2, 'XOF') },
         feeLine
       ] : [
         { k: 'Product', v: pd.name },
@@ -734,7 +874,6 @@ class Component extends DCLogic {
         { k: 'Held by', v: 'Regulated custodian, in your name' }
       ];
     } else if (s.mode === 'saveIn' || s.mode === 'saveOut') {
-      cur = s.savePot;
       const rt = this.RATES[cur], net = rt.gross - rt.fee;
       lines = s.mode === 'saveIn' ? [
         { k: 'Interest', v: (rt.gross * 100).toFixed(1) + '% a year' },
@@ -744,18 +883,20 @@ class Component extends DCLogic {
         { k: 'Back to your account', v: this.fmt(n, cur) },
         { k: 'Arrives', v: 'In minutes, no penalty' }
       ];
+      if (s.mode === 'saveOut') fromBal = false;
     } else if (s.mode === 'request') {
+      fromBal = false;
       const pr = this.RCP.find((x) => x.id === s.payer);
       const abroad = pr.cur === 'MGA';
       lines = abroad ? [
         { k: 'Rakoto pays about', v: this.fmt(n * C.XOF.usd / C.MGA.usd, 'MGA') },
-        { k: 'Route', v: 'Mobile money → XOFC → you' },
-        { k: 'You receive', v: this.fmt(n, 'XOFC') + ', convertible' },
+        { k: 'Route', v: 'Mobile money → EURC → francs' },
+        { k: 'You receive', v: '≈ ' + this.fmt(n * 0.995, 'XOF') + ' after 0.5%' },
         { k: 'No account needed', v: 'He pays with your code' }
       ] : [
-        { k: pr.name.split(' ')[0] + ' pays', v: this.fmt(n, 'XOF') + ' in Agapé' },
+        { k: pr.name.split(' ')[0] + ' pays', v: this.fmt(n, 'XOF') + ' in AIO' },
         { k: 'Fee', v: 'Free between members' },
-        { k: 'You receive', v: this.fmt(n, 'XOFC') + ', convertible' }
+        { k: 'You receive', v: this.fmt(n, 'XOF') + ', in seconds' }
       ];
       extra.pr = pr;
     } else {
@@ -768,21 +909,21 @@ class Component extends DCLogic {
     let err = '';
     const total = n + fee;
     if (n > 0 && s.mode === 'saveOut' && n > s.sav[cur]) err = 'You have ' + this.fmt(s.sav[cur], cur) + ' in this pot';
-    else if (n > 0 && s.mode !== 'request' && s.mode !== 'saveOut' && total > s.bal[cur] + 1e-9) err = 'Not enough ' + cur + ' in your account';
+    else if (n > 0 && fromBal && total > s.bal[cur] + 1e-9) err = 'Not enough ' + cur + ' in your account';
+    else if (s.mode === 'topup' && s.frozen) err = 'Your card is frozen. Unfreeze it first.';
     else if (s.mode === 'invest' && n > 0 && n < this.PROD[s.invProduct].min) err = 'The minimum is ' + this.fmt(this.PROD[s.invProduct].min, 'XOF');
     else if (s.mode === 'exchange' && s.exFrom === s.exTo) err = 'Pick two different currencies';
     return Object.assign({ n: n, cur: cur, fee: fee, total: total, lines: lines, err: err, ok: n > 0 && !err }, extra);
   }
   press(k) {
     const s = this.state;
-    const cur = s.mode === 'exchange' ? s.exFrom : (s.mode === 'send' ? s.sendCur : (s.mode === 'saveIn' || s.mode === 'saveOut' ? s.savePot : 'XOF'));
-    const dec0 = this.CUR[cur].dec === 0;
+    const dec = this.CUR[this.amtCur()].dec;
     let a = s.amt;
     if (k === 'del') a = a.slice(0, -1);
-    else if (k === '.') { if (dec0 || a.includes('.')) return; a = (a || '0') + '.'; }
+    else if (k === '.') { if (dec === 0 || a.includes('.')) return; a = (a || '0') + '.'; }
     else {
-      if (a.includes('.') && a.split('.')[1].length >= 2) return;
-      if (a.replace('.', '').length >= 9) return;
+      if (a.includes('.') && a.split('.')[1].length >= dec) return;
+      if (a.replace('.', '').length >= 10) return;
       a = a === '0' ? k : a + k;
     }
     this.setState({ amt: a });
@@ -801,51 +942,64 @@ class Component extends DCLogic {
     if (!q.ok) return;
     const bal = Object.assign({}, s.bal);
     let tx = s.tx, done;
+    const upd = {};
     if (s.mode === 'exchange') {
       bal[s.exFrom] -= q.n; bal[s.exTo] += q.get;
-      tx = this.addTx(tx, 'Exchanged ' + s.exFrom + ' to ' + s.exTo, 'Just now · rate shown before the trade', q.get, s.exTo);
-      done = { title: 'Exchanged', sub: this.fmt(q.n, s.exFrom) + ' became ' + this.fmt(q.get, s.exTo), lines: q.lines.slice(1).concat([{ k: 'Settled', v: 'Instantly' }]) };
+      tx = this.addTx(tx, 'Converted ' + s.exFrom + ' to ' + s.exTo, 'Just now · rate shown before you confirmed', q.get, s.exTo);
+      done = { title: 'Converted', sub: this.fmt(q.n, s.exFrom) + ' became ' + this.fmt(q.get, s.exTo) + '.', lines: q.lines.slice(1).concat([{ k: 'Settled', v: 'Instantly, by a licensed partner' }]),
+        next: s.exTo === 'XOF' ? 'card' : '', nextLabel: 'Top up your card' };
     } else if (s.mode === 'send') {
-      const cur = s.sendCur, abroad = q.r.cur === 'MGA';
-      bal[cur] -= q.total;
-      tx = this.addTx(tx, 'To ' + q.r.name, 'Just now · ' + (abroad ? 'to Madagascar ' + (s.sendRail === 'MGA' ? 'direct' : 'via ' + s.sendRail) + ', paid in ariary' : 'Agapé transfer in ' + cur), -q.total, cur);
+      const abroad = q.r.cur === 'MGA';
+      bal.XOF -= q.total;
+      tx = this.addTx(tx, 'To ' + q.r.name, 'Just now · ' + (abroad ? 'to Madagascar via EURC, paid in ariary' : 'AIO transfer, instant'), -q.total, 'XOF');
       const ar = Math.round(q.recv).toLocaleString('en-US');
-      done = { title: 'Sent to ' + q.r.name.split(' ')[0], sub: this.fmt(q.n, cur) + ' is on its way.', lines: q.lines.slice(0, abroad ? 2 : 3).concat([{ k: 'Receipt', v: 'SMS sent to both of you' }]),
-        note: abroad ? 'Invite sent. Once Rakoto joins Agapé, your XOF or XOFC goes straight into his own XOFC account in seconds, with no transfer fee. He converts to francs or ariary whenever he wants.' : '',
-        sms: abroad ? 'Agapé: Awa sent you ' + ar + ' Ar. It is now in your mobile money wallet. Join Agapé free: next time Awa pays you in seconds, straight into your own XOFC account, convertible to ariary any time, with no transfer fee. Reply JOIN to start.' : '' };
+      done = { title: 'Sent to ' + q.r.name.split(' ')[0], sub: this.fmt(q.n, 'XOF') + (abroad ? ' is on its way. Rakoto receives about ' + ar + ' ariary in minutes.' : ' arrived.'), lines: q.lines.slice(0, abroad ? 2 : 3).concat([{ k: 'Receipt', v: 'SMS sent to both of you' }]),
+        note: abroad ? 'Invite sent. Once Rakoto opens his AIO account, held at a local partner bank in Madagascar, your francs reach him in seconds for 0.5%, and he can pay you back the same way.' : '',
+        sms: abroad ? 'AIO: Awa sent you ' + ar + ' Ar. It is now in your mobile money wallet. Join AIO free: an account at our partner bank in Madagascar, a card, and payments from Awa in seconds. Reply JOIN to start.' : '' };
+    } else if (s.mode === 'qr') {
+      bal.XOF -= q.total;
+      tx = this.addTx(tx, 'Mama Adjoua · market', 'Just now · QR payment, free', -q.n, 'XOF');
+      if (q.ru > 0) { upd.bills = s.bills + q.ru; tx = this.addTx(tx, 'Round-up · T-bills', 'Just now · spare change saved', -q.ru, 'XOF'); }
+      done = { title: 'Paid', sub: this.fmt(q.n, 'XOF') + ' paid to Mama Adjoua.', lines: q.lines.slice(1).concat([{ k: 'Settled', v: 'Instantly, token to token' }]) };
+    } else if (s.mode === 'topup') {
+      if (s.topSrc !== 'momo') bal[q.cur] -= q.n;
+      upd.card = s.card + q.get;
+      const t = this.TOP[s.topSrc];
+      upd.cardTx = [{ t: 'Top up ' + t.name.toLowerCase(), s: 'Just now · ' + (t.fee ? this.pct(t.fee) + ' fee' : 'free'), a: q.get }].concat(s.cardTx);
+      tx = this.addTx(tx, 'Card top up', 'Just now · ' + t.name.toLowerCase(), q.get, 'XOF');
+      done = { title: 'Card topped up', sub: this.fmt(q.get, 'XOF') + ' is on your card, ready to spend.', lines: q.lines };
     } else if (s.mode === 'invest') {
       bal.XOF -= q.n;
       const pd = this.PROD[s.invProduct];
-      this.setState({ inv: this.addInv(s.inv, s.invProduct, q.n) });
+      upd.inv = this.addInv(s.inv, s.invProduct, q.n);
       tx = this.addTx(tx, pd.name, 'Just now · invested in your name', -q.n, 'XOF');
       done = { title: 'Invested', sub: this.fmt(q.n, 'XOF') + ' invested in ' + pd.name + ', in your own name.', lines: q.lines.concat(s.invProduct === 'crypto' ? [{ k: 'Held by', v: 'Regulated custodian' }] : []) };
     } else if (s.mode === 'saveIn' || s.mode === 'saveOut') {
       const cur = s.savePot, sav = Object.assign({}, s.sav), inn = s.mode === 'saveIn';
       bal[cur] += inn ? -q.n : q.n; sav[cur] += inn ? q.n : -q.n;
-      tx = this.addTx(tx, inn ? 'To ' + cur + ' savings' : 'From ' + cur + ' savings', 'Just now · ' + (inn ? 'earning interest' : 'back to your account'), inn ? -q.n : q.n, cur);
-      this.setState({ sav: sav });
-      done = { title: inn ? 'Saved' : 'Withdrawn', sub: this.fmt(q.n, cur) + (inn ? ' is now earning interest.' : ' is back in your account.'), lines: q.lines.concat([{ k: cur + ' savings now', v: this.fmt(sav[cur], cur) }]) };
+      tx = this.addTx(tx, inn ? 'To ' + (cur === 'XOF' ? 'franc' : 'euro') + ' savings' : 'From ' + (cur === 'XOF' ? 'franc' : 'euro') + ' savings', 'Just now · ' + (inn ? 'earning interest' : 'back to your account'), inn ? -q.n : q.n, cur);
+      upd.sav = sav;
+      done = { title: inn ? 'Saved' : 'Withdrawn', sub: this.fmt(q.n, cur) + (inn ? ' is now earning interest.' : ' is back in your account.'), lines: q.lines.concat([{ k: 'Pot now', v: this.fmt(sav[cur], cur) }]) };
     } else if (s.mode === 'request') {
       const first = q.pr.name.split(' ')[0];
       const abroad = q.pr.cur === 'MGA';
       const ar = Math.round(q.n * this.CUR.XOF.usd / this.CUR.MGA.usd).toLocaleString('en-US');
-      this.setState({ requests: [{ name: q.pr.name, badge: q.pr.initials, bg: q.pr.bg, amount: this.fmt(q.n, 'XOF') }].concat(s.requests) });
+      upd.requests = [{ name: q.pr.name, badge: q.pr.initials, bg: q.pr.bg, amount: this.fmt(q.n, 'XOF') }].concat(s.requests);
       done = { title: 'Request sent', sub: 'You asked ' + first + ' for ' + this.fmt(q.n, 'XOF') + '.', lines: q.lines,
         smsTo: 'SMS sent to ' + first,
-        sms: abroad ? 'Agapé: Awa asks you to pay ' + ar + ' Ar (' + this.fmt(q.n, 'XOF') + '). Pay by mobile money with code AWA 4821, no account needed. She receives it in minutes.' : 'Agapé: Awa asks you for ' + this.fmt(q.n, 'XOF') + '. Open Agapé to pay, free between members.' };
+        sms: abroad ? 'AIO: Awa asks you to pay ' + ar + ' Ar (' + this.fmt(q.n, 'XOF') + '). Pay by mobile money with code AWA 4821, no account needed. She receives francs in minutes.' : 'AIO: Awa asks you for ' + this.fmt(q.n, 'XOF') + '. Open AIO to pay, free between members.' };
     } else {
       bal.XOF -= q.total;
       tx = this.addTx(tx, 'Cash out · Koné Services', 'Just now · partner agent, Bouaké', -q.total, 'XOF');
       done = { title: 'Ready to collect', sub: 'Collect ' + this.fmt(q.n, 'XOF') + ' at Koné Services, Marché de Bouaké.', code: '482 917', lines: [{ k: 'Valid for', v: '30 minutes' }, { k: 'Fee', v: this.fmt(q.fee, 'XOF') }] };
     }
-    this.setState({ bal: bal, tx: tx, done: done, screen: 'done', amt: '' });
+    this.setState(Object.assign(upd, { bal: bal, tx: tx, done: done, screen: 'done', amt: '' }));
   }
   receiveQuote() {
-    const s = this.state, C = this.CUR;
-    const mga = 2700000, usd = mga * C.MGA.usd;
-    const railFee = s.rail === 'XOFC' ? 0.005 : 0.01;
-    const landFee = { XOFC: 0, XOF: 0.005, USDT: 0.005 }[s.into];
-    const feeRate = railFee + landFee;
+    const s = this.state, C = this.CUR, P = this.PAYERS[s.payFrom];
+    const usd = P.usd;
+    const landFee = s.into === 'EURC' ? 0.005 : 0;
+    const feeRate = P.fee + landFee;
     const net = usd * (1 - feeRate);
     const invXof = net * (s.autoInv / 100) / C.XOF.usd;
     const got = net * (1 - s.autoInv / 100) / C[s.into].usd;
@@ -854,48 +1008,53 @@ class Component extends DCLogic {
       { k: 'Invested in ' + ap.short, v: this.fmt(invXof, 'XOF') },
       { k: 'Management fee', v: (ap.fee * 100) + '% a year' }
     ] : [];
-    return { mga: mga, usd: usd, feeRate: feeRate, got: got, invXof: invXof, lines: [
-      { k: 'Buyer pays', v: '2,700,000 MGA' },
-      { k: 'Crosses as', v: s.rail === 'XOFC' ? this.fmt(usd / C.XOFC.usd, 'XOFC') : this.fmt(usd, 'USDT') },
-      { k: 'Transfer fee ' + (railFee * 100) + '%', v: this.fmt(usd * railFee / C[s.into].usd, s.into) }
-    ].concat(landFee ? [{ k: 'Landing in ' + (s.into === 'XOF' ? 'CFA francs' : 'USDT') + ' +' + (landFee * 100) + '%', v: this.fmt(usd * landFee / C[s.into].usd, s.into) }] : []).concat([
+    return { got: got, invXof: invXof, lines: [
+      { k: s.payFrom === 'rakoto' ? 'Buyer pays' : 'Client pays', v: P.amount },
+      { k: s.payFrom === 'rakoto' ? 'Travels as' : 'Converted by', v: s.payFrom === 'rakoto' ? this.fmt(usd / C.EURC.usd, 'EURC') + ', behind the screen' : 'Licensed partner' },
+      { k: P.feeName, v: this.fmt(usd * P.fee / C[s.into].usd, s.into) }
+    ].concat(landFee ? [{ k: 'Landing in EURC +0.5%', v: this.fmt(usd * landFee / C.EURC.usd, 'EURC') }] : []).concat([
       { k: s.autoInv ? 'To your account' : 'You receive', v: this.fmt(got, s.into) }
-    ]).concat(invLines).concat([{ k: 'Arrives', v: 'In minutes, no pooled account' }]) };
+    ]).concat(invLines).concat([{ k: 'Arrives', v: 'In minutes, at any hour' }]) };
   }
   acceptPay() {
-    const s = this.state, rq = this.receiveQuote();
+    const s = this.state, rq = this.receiveQuote(), P = this.PAYERS[s.payFrom];
     const bal = Object.assign({}, s.bal);
     bal[s.into] += rq.got;
-    let tx = this.addTx(s.tx, 'Cocoa sale · Rakoto', 'Just now · paid in ariary, crossed as ' + s.rail, rq.got, s.into);
+    let tx = this.addTx(s.tx, P.tx, 'Just now · ' + (s.into === 'XOF' ? P.txSub : P.txSub.replace('francs', 'EURC')), rq.got, s.into);
     const upd = {};
     let saved = 0;
-    if (s.autoSave && (s.into === 'XOFC' || s.into === 'XOF')) {
+    if (s.autoSave && s.into === 'XOF') {
       saved = Math.round(rq.got * 0.1);
-      bal[s.into] -= saved;
-      upd.sav = Object.assign({}, s.sav); upd.sav[s.into] += saved;
-      tx = this.addTx(tx, 'Auto-save · 10%', 'Just now · into ' + s.into + ' savings', -saved, s.into);
+      bal.XOF -= saved;
+      upd.sav = Object.assign({}, s.sav); upd.sav.XOF += saved;
+      tx = this.addTx(tx, 'Auto-save · 10%', 'Just now · into franc savings', -saved, 'XOF');
     }
     if (rq.invXof > 0) {
       upd.inv = this.addInv(s.inv, s.arrivalProd, rq.invXof);
-      tx = this.addTx(tx, this.PROD[s.arrivalProd].name + ' · on arrival', 'Just now · ' + s.autoInv + '% of the cocoa sale, your choice', -rq.invXof, 'XOF');
+      tx = this.addTx(tx, this.PROD[s.arrivalProd].name + ' · on arrival', 'Just now · ' + s.autoInv + '% of the payment, your choice', -rq.invXof, 'XOF');
     }
     const sub = this.fmt(rq.got, s.into) + ' is in your account' + (rq.invXof > 0 ? ' and ' + this.fmt(rq.invXof, 'XOF') + ' is invested in ' + this.PROD[s.arrivalProd].name + '.' : '.');
-    upd.rakotoPaid = true;
-    this.setState(Object.assign(upd, { bal: bal, tx: tx, screen: 'done', done: { title: 'Payment received', sub: sub, convert: s.into === 'XOFC', lines: rq.lines.slice(1, -1).concat(saved ? [{ k: 'Auto-saved 10%', v: this.fmt(saved, s.into) }] : []).concat([{ k: 'Receipt', v: 'SMS sent' }]) } }));
+    upd.paid = Object.assign({}, s.paid); upd.paid[s.payFrom] = true;
+    this.setState(Object.assign(upd, { bal: bal, tx: tx, screen: 'done', done: { title: 'Payment received', sub: sub, next: 'card', nextLabel: 'Top up your card', lines: rq.lines.slice(1, -1).concat(saved ? [{ k: 'Auto-saved 10%', v: this.fmt(saved, 'XOF') }] : []).concat([{ k: 'Receipt', v: 'SMS sent' }]) } }));
+  }
+  chips(list, cur, pick, keyOf) {
+    return list.map((x) => ({ label: x[1], on: cur === x[0], bg: cur === x[0] ? '#0A2A43' : '#FFFFFF', fg: cur === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => pick(x[0]) }));
   }
   renderVals() {
     const s = this.state, C = this.CUR;
     const scr = s.screen;
-    const totalUsd = this.CODES.reduce((sum, c) => sum + s.bal[c] * C[c].usd, 0);
+    const totalXof = this.CODES.reduce((sum, c) => sum + this.toXof(s.bal[c], c), 0) + s.card;
     const q = this.quoteFor();
-    const amtCur = s.mode === 'exchange' ? s.exFrom : (s.mode === 'send' ? s.sendCur : (s.mode === 'saveIn' || s.mode === 'saveOut' ? s.savePot : 'XOF'));
+    const amtCur = this.amtCur();
     const parts = (s.amt || '0').split('.');
     const amtText = Number(parts[0]).toLocaleString('en-US') + (parts.length > 1 ? '.' + parts[1] : '') + ' ' + amtCur;
     const r = this.RCP.find((x) => x.id === s.to);
     const invSum = Object.keys(this.HOLD).reduce((a, k) => a + s.inv[k], 0);
     const invFees = Object.keys(this.HOLD).reduce((a, k) => a + s.inv[k] * this.HOLD[k][2], 0);
-    const titles = { exchange: 'Exchange', send: 'Send', invest: 'Invest', cash: 'Cash out', request: 'Request a payment', saveIn: 'Add to savings', saveOut: 'Withdraw from savings' };
-    const ctas = { exchange: 'Exchange', send: 'Send', invest: 'Invest', cash: 'Get cash-out code', request: 'Send request', saveIn: 'Save', saveOut: 'Withdraw' };
+    const savXof = s.sav.XOF + this.toXof(s.sav.EURC, 'EURC');
+    const titles = { exchange: 'Convert', send: 'Send', qr: 'Pay Mama Adjoua', topup: 'Top up your card', invest: 'Invest', cash: 'Cash out', request: 'Request a payment', saveIn: 'Add to savings', saveOut: 'Withdraw from savings' };
+    const subs = { exchange: 'Rate and fee shown before you confirm', qr: 'Vegetables · Marché de Bouaké', topup: 'Pick where the money comes from', invest: '', cash: 'Koné Services · Marché de Bouaké · 300 m', request: 'They pay with your code AWA 4821', saveIn: 'Withdraw any time', saveOut: 'No penalty' };
+    const ctas = { exchange: 'Convert', send: 'Send', qr: 'Pay', topup: 'Top up', invest: 'Invest', cash: 'Get cash-out code', request: 'Send request', saveIn: 'Save', saveOut: 'Withdraw' };
     const keyList = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
     const ON = '#0A2A43', OFF = '#5A6B7A';
     const evs = [
@@ -910,46 +1069,90 @@ class Component extends DCLogic {
       { id: 'life', name: 'Life and funeral', sub: 'For your family · from 3,000 XOF a month' },
       { id: 'credit', name: 'Credit', sub: 'Covers your input loans · from 3,000 XOF a month, with your repayment' }
     ];
+    const P = this.PAYERS[s.payFrom];
     const d = s.done || { title: '', sub: '', lines: [] };
+    const hidden = s.hide;
+    const cryptoXof = ['BTC', 'ETH', 'EURC'].reduce((a, c) => a + this.toXof(s.bal[c], c), 0);
     return {
-      isHome: scr === 'home', isPay: scr === 'pay', isInvest: scr === 'invest', isCover: scr === 'cover',
+      isHome: scr === 'home', isPay: scr === 'pay', isConvert: scr === 'convert', isCard: scr === 'card', isGetPaid: scr === 'getpaid',
+      isSave: scr === 'save', isInvest: scr === 'invest', isCover: scr === 'cover',
       isClaim: scr === 'claim', isAmount: scr === 'amount', isDone: scr === 'done', isReceive: scr === 'receive',
-      startReceive: () => this.setState({ screen: 'receive', from: 'getpaid' }),
-      goGetPaid: () => this.go('getpaid'), isGetPaid: scr === 'getpaid',
-      tabGetPaid: scr === 'getpaid' ? ON : OFF,
+      showTabs: ['home', 'pay', 'convert', 'getpaid', 'card', 'save', 'invest', 'cover'].includes(scr),
+      tabHome: scr === 'home' ? ON : OFF, tabPay: scr === 'pay' ? ON : OFF, tabConvert: scr === 'convert' ? ON : OFF, tabGetPaid: scr === 'getpaid' ? ON : OFF,
+      tabCard: scr === 'card' ? ON : OFF, tabGrow: scr === 'save' || scr === 'invest' ? ON : OFF, tabCover: scr === 'cover' ? ON : OFF,
+      goHome: () => this.go('home'), goPay: () => this.go('pay'), goConvert: () => this.go('convert'), goGetPaid: () => this.go('getpaid'),
+      goCard: () => this.go('card'), goSave: () => this.go('save'), goInvest: () => this.go('invest'), goCover: () => this.go('cover'),
+      toggleHide: () => this.setState({ hide: !s.hide }),
+      totalLabel: hidden ? '••••••' : '≈ ' + this.ff(totalXof) + ' CFA',
+      totalUsdLabel: hidden ? '' : '≈ ' + this.usd(totalXof * C.XOF.usd),
+      accounts: [
+        { name: C.XOF.name, sub: C.XOF.sub, badge: 'F', bg: C.XOF.bg, amount: hidden ? '••••' : this.fmt(s.bal.XOF, 'XOF'), eq: hidden ? '' : '≈ ' + this.usd(s.bal.XOF * C.XOF.usd), open: () => this.go('pay') },
+        { name: 'Card', sub: (s.frozen ? 'Frozen' : 'Spends in francs') + ' · •••• 7392', badge: '▭', bg: '#1C5A85', amount: hidden ? '••••' : this.fmt(s.card, 'XOF'), eq: hidden ? '' : '≈ ' + this.usd(s.card * C.XOF.usd), open: () => this.go('card') }
+      ].concat(['EURC', 'BTC', 'ETH'].map((c) => ({
+        name: C[c].name, sub: C[c].sub, badge: C[c].badge, bg: C[c].bg,
+        amount: hidden ? '••••' : this.fmt(s.bal[c], c), eq: hidden ? '' : '≈ ' + this.ff(this.toXof(s.bal[c], c)),
+        open: () => this.startAmount('exchange', { exFrom: c, exTo: 'XOF' })
+      }))),
+      txs: s.tx.slice(0, 5).map((t) => ({ title: t.t, sub: t.s, badge: t.t.charAt(0), amount: (t.a > 0 ? '+' : '−') + this.fmt(t.a, t.c), color: t.a > 0 ? '#1F7A4D' : '#0E1B26' })),
+      savTotal: this.ff(savXof) + ' CFA',
+      savEarned: '≈ ' + this.ff(s.sav.XOF * (this.RATES.XOF.gross - this.RATES.XOF.fee) + this.toXof(s.sav.EURC * (this.RATES.EURC.gross - this.RATES.EURC.fee), 'EURC')) + ' a year in interest, after fees',
+
+      // Pay
+      recipients: this.RCP.map((x) => Object.assign({}, x, { pick: () => this.startAmount('send', { to: x.id }) })),
+      startQr: () => this.startAmount('qr'),
+      startCash: () => this.startAmount('cash'),
+
+      // Convert
+      cryptoTotal: '≈ ' + this.ff(cryptoXof) + ' CFA',
+      wallet: ['BTC', 'ETH', 'EURC'].map((c) => ({ name: C[c].name, badge: C[c].badge, bg: C[c].bg,
+        price: c === 'EURC' ? '1 EURC = 655.957 F, fixed' : '1 ' + c + ' ≈ ' + this.ff(this.toXof(1, c)),
+        amount: this.fmt(s.bal[c], c), eq: '≈ ' + this.ff(this.toXof(s.bal[c], c)),
+        open: () => this.startAmount('exchange', { exFrom: c, exTo: 'XOF' }) })),
+      sellCrypto: () => this.startAmount('exchange', { exFrom: 'BTC', exTo: 'XOF' }),
+      buyCrypto: () => this.startAmount('exchange', { exFrom: 'XOF', exTo: 'BTC' }),
+      copyAddr: () => this.setState({ copied: true }), copyLabel: s.copied ? 'Copied' : 'Copy',
+      autoLand: s.autoLand, toggleAutoLand: () => this.setState({ autoLand: !s.autoLand }),
+      autoLandBg: s.autoLand ? '#0A2A43' : '#B8C4CE', autoLandKnob: s.autoLand ? '24px' : '4px',
+      cryptoFeeLabel: s.plus ? '0.75% with Plus' : '1% · 0.75% with Plus',
+
+      // Card
+      cardBal: this.fmt(s.card, 'XOF'), cardState: s.frozen ? 'Frozen' : 'Active', cardOpacity: s.frozen ? 0.55 : 1,
+      planName: s.plus ? 'PLUS' : 'STANDARD',
+      toggleFreeze: () => this.setState({ frozen: !s.frozen }), freezeLabel: s.frozen ? 'Unfreeze card' : 'Freeze card',
+      showDetails: () => this.setState({ details: !s.details }), detailsLabel: s.details ? 'Exp 12/29 · CVC 418' : 'Show details',
+      topSources: Object.keys(this.TOP).map((k) => { const t = this.TOP[k]; return { name: t.name, sub: t.sub, badge: t.badge, bg: t.bg, fee: t.fee ? this.pct(t.fee) : 'Free', pick: () => this.startAmount('topup', { topSrc: k }) }; }),
+      cardTxs: s.cardTx.slice(0, 4).map((t) => ({ title: t.t, sub: t.s, amount: (t.a > 0 ? '+' : '−') + this.fmt(t.a, 'XOF'), color: t.a > 0 ? '#1F7A4D' : '#0E1B26' })),
+      togglePlus: () => {
+        if (s.plus) { this.setState({ plus: false }); return; }
+        const bal = Object.assign({}, s.bal); bal.XOF -= 1100;
+        this.setState({ plus: true, bal: bal, tx: this.addTx(s.tx, 'AIO Plus · first month', 'Just now · stop any month', -1100, 'XOF') });
+      },
+      plusLabel: s.plus ? 'You are on Plus · Stop' : 'Join Plus', plusBg: s.plus ? '#FFFFFF' : '#0A2A43', plusFg: s.plus ? '#0A2A43' : '#FFFFFF',
+
+      // Get paid
       shareCode: () => this.setState({ shared: true }), shareLabel: s.shared ? 'Link sent' : 'Share by SMS',
       startRequest: () => this.startAmount('request'),
-      isReq: s.mode === 'request',
-      payers: [['kouadio', 'Kouadio'], ['rakoto', 'Rakoto'], ['fatou', 'Fatou']].map((x) => ({ label: x[1], on: s.payer === x[0], bg: s.payer === x[0] ? '#0A2A43' : '#FFFFFF', fg: s.payer === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ payer: x[0] }) })),
-      incoming: [{ name: 'Rakoto', sub: s.rakotoPaid ? 'Cocoa buyer, Toamasina · received today' : 'Cocoa buyer, Toamasina · pays in ariary', badge: 'Ar', bg: '#2F80A8', amount: '2,700,000 MGA', tag: s.rakotoPaid ? 'Received' : 'Accept now', tagBg: s.rakotoPaid ? '#E3F1EA' : '#0A2A43', tagFg: s.rakotoPaid ? '#1F7A4D' : '#FFFFFF', open: () => { if (!s.rakotoPaid) this.setState({ screen: 'receive', from: 'getpaid' }); } }]
-        .concat(s.requests.map((r) => ({ name: r.name, sub: 'You requested a payment', badge: r.badge, bg: r.bg, amount: r.amount, tag: 'Waiting', tagBg: '#EAF1F7', tagFg: '#0A2A43', open: () => {} }))),
-      railName: s.rail === 'XOFC' ? 'XOFC · 0.5% fee' : 'USDT · 1% fee',
-      intoName: { XOF: 'CFA francs', XOFC: 'XOFC, convertible to francs', USDT: 'USDT' }[s.into],
+      incoming: ['rakoto', 'crypto'].map((id) => { const p = this.PAYERS[id], got = s.paid[id]; return { name: p.inName, sub: got ? p.inSub.split(' · ')[0] + ' · received today' : p.inSub, badge: p.badge, bg: p.bg, amount: p.amount, tag: got ? 'Received' : 'Accept now', tagBg: got ? '#E3F1EA' : '#0A2A43', tagFg: got ? '#1F7A4D' : '#FFFFFF', open: () => { if (!got) this.setState({ screen: 'receive', from: 'getpaid', payFrom: id }); } }; })
+        .concat(s.requests.map((x) => ({ name: x.name, sub: 'You requested a payment', badge: x.badge, bg: x.bg, amount: x.amount, tag: 'Waiting', tagBg: '#EAF1F7', tagFg: '#0A2A43', open: () => {} }))),
+      intoName: s.into === 'XOF' ? 'CFA francs' : 'EURC',
+      autoSaveName: s.autoSave ? 'On' : 'Off',
       autoName: s.autoInv ? s.autoInv + '% into ' + this.PROD[s.arrivalProd].short : 'Off',
-      showRail: s.mode === 'send' && r.cur === 'MGA',
-      selCols: 'minmax(0, 1fr)',
-      sendRails: [['XOFC', 'Via XOFC'], ['USDT', 'Via USDT'], ['MGA', 'Direct']].map((x) => ({ label: x[1], on: s.sendRail === x[0], bg: s.sendRail === x[0] ? '#0A2A43' : '#FFFFFF', fg: s.sendRail === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ sendRail: x[0] }) })),
-      sendCurList: [['XOF', 'XOF'], ['XOFC', 'XOFC']].map((x) => ({ label: x[1], on: s.sendCur === x[0], bg: s.sendCur === x[0] ? '#0A2A43' : '#FFFFFF', fg: s.sendCur === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ sendCur: x[0], amt: '' }) })),
-      rails: [
-        { id: 'XOFC', label: 'XOFC', sub: s.mode === 'send' && scr === 'amount' ? 'CFA Digital · 1% fee' : 'CFA Digital · 0.5% fee' },
-        { id: 'USDT', label: 'USDT', sub: s.mode === 'send' && scr === 'amount' ? 'Digital dollar · 1.5% fee' : 'Digital dollar · 1% fee' }
-      ].map((x) => ({ label: x.label, sub: x.sub, on: s.rail === x.id, bg: s.rail === x.id ? '#0A2A43' : '#FFFFFF', fg: s.rail === x.id ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ rail: x.id }) })),
-      intoList: [['XOFC', 'XOFC'], ['XOF', 'CFA francs +0.5%'], ['USDT', 'USDT +0.5%']].map((x) => ({ label: x[1], on: s.into === x[0], bg: s.into === x[0] ? '#0A2A43' : '#FFFFFF', fg: s.into === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ into: x[0] }) })),
+      rcvTitle: P.title, rcvWho: P.who, rcvAmount: P.amount, rcvWhat: P.what,
+      intoList: this.chips([['XOF', 'CFA francs'], ['EURC', 'EURC +0.5%']], s.into, (v) => this.setState({ into: v })),
       rcvQuote: this.receiveQuote().lines,
       autoList: [0, 10, 25, 50].map((p) => ({ label: p ? p + '%' : 'None', on: s.autoInv === p, bg: s.autoInv === p ? '#0A2A43' : '#FFFFFF', fg: s.autoInv === p ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ autoInv: p }) })),
-      mgmtFee: '≈ ' + this.fmt(invFees, 'XOF') + ' a year',
+      showArrivalDest: s.autoInv > 0,
+      arrivalDest: ['crypto', 'brvm', 'fund', 'etf'].map((id) => ({ label: this.PROD[id].short, on: s.arrivalProd === id, bg: s.arrivalProd === id ? '#0A2A43' : '#FFFFFF', fg: s.arrivalProd === id ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ arrivalProd: id }) })),
       acceptPay: () => this.acceptPay(),
-      showTabs: ['home', 'pay', 'getpaid', 'save', 'invest', 'cover'].includes(scr),
-      isSave: scr === 'save', goSave: () => this.go('save'), tabSave: scr === 'save' ? ON : OFF,
-      isSaveMode: s.mode === 'saveIn' || s.mode === 'saveOut',
+      payers: this.chips([['kouadio', 'Kouadio'], ['rakoto', 'Rakoto'], ['fatou', 'Fatou']], s.payer, (v) => this.setState({ payer: v })),
+
+      // Savings
       startSaveAdd: () => this.startAmount('saveIn'), startSaveOut: () => this.startAmount('saveOut'),
-      potChips: [['XOFC', 'XOFC'], ['XOF', 'CFA francs · XOF']].map((x) => ({ label: x[1], on: s.savePot === x[0], bg: s.savePot === x[0] ? '#0A2A43' : '#FFFFFF', fg: s.savePot === x[0] ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ savePot: x[0], amt: '' }) })),
-      savTotal: this.fmt(s.sav.XOF + s.sav.XOFC, 'XOF').replace(' XOF', ' F CFA'),
-      savEarned: '≈ ' + this.fmt(s.sav.XOF * (this.RATES.XOF.gross - this.RATES.XOF.fee) + s.sav.XOFC * (this.RATES.XOFC.gross - this.RATES.XOFC.fee), 'XOF') + ' a year in interest, after fees',
-      bestNet: (Math.max(this.RATES.XOFC.gross - this.RATES.XOFC.fee, this.RATES.XOF.gross - this.RATES.XOF.fee) * 100).toFixed(1) + '%',
+      isSaveMode: s.mode === 'saveIn' || s.mode === 'saveOut',
+      potChips: this.chips([['XOF', 'Francs'], ['EURC', 'Euros · EURC']], s.savePot, (v) => this.setState({ savePot: v, amt: '' })),
       pots: [
-        { c: 'XOFC', name: 'XOFC savings', sub: 'CFA Digital · convertible 1 for 1', goal: 'Goal: cocoa dryer · 300,000', target: 300000, color: '#2F80A8' },
-        { c: 'XOF', name: 'CFA franc savings', sub: 'Partner bank · regulated minimum, indicative', goal: 'Goal: school fees · 250,000', target: 250000, color: '#0A2A43' }
+        { c: 'XOF', name: 'Franc savings', sub: 'In T-bills at the partner bank · indicative', goal: 'Goal: cocoa dryer · 300,000 F', target: 300000, color: '#0A2A43' },
+        { c: 'EURC', name: 'Euro savings', sub: 'EURC · for buying abroad · indicative', goal: 'Goal: equipment from Europe · 500 EURC', target: 500, color: '#2F80A8' }
       ].map((p) => {
         const rt = this.RATES[p.c], v = s.sav[p.c], pc = Math.min(100, Math.round(v / p.target * 100));
         return { name: p.name, sub: p.sub, amount: this.fmt(v, p.c), gross: (rt.gross * 100).toFixed(1) + '%', fee: (rt.fee * 100).toFixed(1) + '%', net: ((rt.gross - rt.fee) * 100).toFixed(1) + '%',
@@ -957,28 +1160,15 @@ class Component extends DCLogic {
       }),
       autoSave: s.autoSave, toggleAutoSave: () => this.setState({ autoSave: !s.autoSave }),
       autoBg: s.autoSave ? '#0A2A43' : '#B8C4CE', autoKnob: s.autoSave ? '24px' : '4px',
-      tabHome: scr === 'home' ? ON : OFF, tabPay: scr === 'pay' ? ON : OFF, tabInvest: scr === 'invest' ? ON : OFF, tabCover: scr === 'cover' ? ON : OFF,
-      goHome: () => this.go('home'), goPay: () => this.go('pay'), goInvest: () => this.go('invest'), goCover: () => this.go('cover'),
-      toggleHide: () => this.setState({ hide: !s.hide }),
-      totalLabel: s.hide ? '••••••' : '≈ ' + this.usd(totalUsd),
-      startSend: () => this.go('pay'),
-      startExchange: () => this.startAmount('exchange', { exFrom: 'XOF', exTo: 'USDT' }),
-      startCash: () => this.startAmount('cash'),
-      startInvest: () => this.startAmount('invest', { invProduct: 'crypto' }),
-      accounts: this.CODES.map((c) => ({
-        code: c, sub: C[c].sub || c, name: C[c].name, badge: C[c].badge, bg: C[c].bg,
-        amount: s.hide ? '••••' : this.fmt(s.bal[c], c),
-        usdEq: s.hide ? '' : '≈ ' + this.usd(s.bal[c] * C[c].usd),
-        open: () => this.startAmount('exchange', { exFrom: c, exTo: c === 'USDT' ? 'XOF' : 'USDT' })
-      })),
-      txs: s.tx.slice(0, 5).map((t) => ({
-        title: t.t, sub: t.s, badge: t.t.charAt(0),
-        amount: (t.a > 0 ? '+' : '−') + this.fmt(t.a, t.c),
-        color: t.a > 0 ? '#1F7A4D' : '#0E1B26'
-      })),
-      recipients: this.RCP.map((x) => Object.assign({}, x, { pick: () => this.startAmount('send', { to: x.id }) })),
+      roundTotal: this.fmt(s.bills, 'XOF') + ' in T-bills so far · fee 0.5% a year' + (s.roundups ? '' : ' · paused'),
+      roundups: s.roundups, toggleRound: () => this.setState({ roundups: !s.roundups }),
+      toggleBg: s.roundups ? '#0A2A43' : '#B8C4CE', knobX: s.roundups ? '24px' : '4px',
+
+      // Invest
       invTotal: this.fmt(invSum, 'XOF'), invUsd: '≈ ' + this.usd(invSum * C.XOF.usd),
+      mgmtFee: '≈ ' + this.fmt(invFees, 'XOF') + ' a year',
       holdings: Object.keys(this.HOLD).filter((k) => s.inv[k] > 0).map((k) => ({ name: this.HOLD[k][0], sub: this.HOLD[k][1] + ' · fee ' + (this.HOLD[k][2] * 100) + '%', val: this.fmt(s.inv[k], 'XOF') })),
+      startInvest: () => this.startAmount('invest', { invProduct: 'crypto' }),
       products: ['brvm', 'fund', 'etf', 'private'].map((id) => {
         const pd = this.PROD[id];
         const lab = pd.select ? (s.privReq ? 'Requested' : 'Request access') : 'Invest';
@@ -987,34 +1177,29 @@ class Component extends DCLogic {
           press: () => pd.select ? this.setState({ privReq: true }) : this.startAmount('invest', { invProduct: id }) };
       }),
       invInfo: this.PROD[s.invProduct].name + ': ' + this.PROD[s.invProduct].sub + '. Minimum ' + this.fmt(this.PROD[s.invProduct].min, 'XOF') + '. Investing can lose value.',
-      showArrivalDest: s.autoInv > 0,
-      arrivalDest: ['crypto', 'brvm', 'fund', 'etf'].map((id) => ({ label: this.PROD[id].short, on: s.arrivalProd === id, bg: s.arrivalProd === id ? '#0A2A43' : '#FFFFFF', fg: s.arrivalProd === id ? '#FFFFFF' : '#0A2A43', pick: () => this.setState({ arrivalProd: id }) })),
       courseLabel: s.lesson >= 5 ? 'Course complete · 5 of 5 lessons' : 'Lesson ' + s.lesson + ' of 5 · about 4 minutes',
       courseCta: s.lesson >= 5 ? 'Review' : 'Continue',
       coursePct: (s.lesson / 5 * 100) + '%',
       nextLesson: () => this.setState({ lesson: Math.min(5, s.lesson + 1) }),
-      roundTotal: this.fmt(s.inv.BILLS, 'XOF') + ' in UEMOA bills so far · fee 0.5% a year' + (s.roundups ? '' : ' · paused'),
-      roundups: s.roundups, toggleRound: () => this.setState({ roundups: !s.roundups }),
-      toggleBg: s.roundups ? '#0A2A43' : '#B8C4CE', knobX: s.roundups ? '24px' : '4px',
+
+      // Cover
       covers: coverList.map((c) => {
         const on = !!s.requested[c.id];
-        return Object.assign({}, c, {
-          label: on ? 'Requested' : 'Ask agent', bg: on ? '#0A2A43' : '#EAF1F7', fg: on ? '#FFFFFF' : '#0A2A43',
-          press: () => { const req = Object.assign({}, s.requested); req[c.id] = !on; this.setState({ requested: req }); }
-        });
+        return Object.assign({}, c, { label: on ? 'Requested' : 'Ask agent', bg: on ? '#0A2A43' : '#EAF1F7', fg: on ? '#FFFFFF' : '#0A2A43',
+          press: () => { const req = Object.assign({}, s.requested); req[c.id] = !on; this.setState({ requested: req }); } });
       }),
       months: ['J','A','S','O','N','D','J','F','M','A','M','J'].map((l, i) => {
         const paid = i < 6 + s.paidAhead, next = i === 6 + s.paidAhead;
         return { l: l, bg: paid ? '#8EC3E6' : next ? '#FFFFFF' : '#1C4566', fg: paid || next ? '#FFFFFF' : '#7F9AB0' };
       }),
       streakLabel: 'Paid ' + (6 + s.paidAhead) + ' of 12 months, July to ' + ['December', 'January', 'February', 'March'][s.paidAhead] + ' · claims open',
-      nextPrem: s.paidAhead >= 3 ? 'Paid to March' : '8,400 ' + s.premSrc + ' on 2 ' + ['Jan', 'Feb', 'Mar'][s.paidAhead],
+      nextPrem: s.paidAhead >= 3 ? 'Paid to March' : '8,400 XOF on 2 ' + ['Jan', 'Feb', 'Mar'][s.paidAhead],
       payAheadLabel: s.paidAhead >= 3 ? 'Paid 3 months ahead' : 'Pay ' + ['January', 'February', 'March'][s.paidAhead] + ' now',
       payAhead: () => {
-        if (s.paidAhead >= 3 || s.bal[s.premSrc] < 8400) return;
-        const bal = Object.assign({}, s.bal); bal[s.premSrc] -= 8400;
+        if (s.paidAhead >= 3 || s.bal.XOF < 8400) return;
+        const bal = Object.assign({}, s.bal); bal.XOF -= 8400;
         const mo = ['January', 'February', 'March'][s.paidAhead];
-        this.setState({ bal: bal, paidAhead: s.paidAhead + 1, tx: this.addTx(s.tx, 'Crop cover · ' + mo + ' premium', 'Just now · paid ahead', -8400, s.premSrc) });
+        this.setState({ bal: bal, paidAhead: s.paidAhead + 1, tx: this.addTx(s.tx, 'Crop cover · ' + mo + ' premium', 'Just now · paid ahead', -8400, 'XOF') });
       },
       startClaim: () => this.setState({ screen: 'claim', claimType: '' }),
       events: evs.map((e) => {
@@ -1024,25 +1209,27 @@ class Component extends DCLogic {
       noClaim: !s.claimType, claimOpacity: s.claimType ? 1 : 0.4,
       submitClaim: () => {
         const e = evs.find((x) => x.id === s.claimType);
-        const bal = Object.assign({}, s.bal); bal.XOFC += e.pay;
-        const tx = this.addTx(s.tx, 'Claim paid · crop cover', 'Just now · ' + e.name.toLowerCase() + ', paid in XOFC', e.pay, 'XOFC');
-        this.setState({ bal: bal, tx: tx, screen: 'done', done: { title: 'Claim paid', sub: this.fmt(e.pay, 'XOFC') + ' is in your account. Convert it to CFA francs whenever you like.', convert: true, lines: [{ k: 'Event', v: e.name }, { k: 'Reference', v: 'CLM-2027-0412' }, { k: 'Agent check', v: 'Confirmed (shortened for the demo)' }, { k: 'Paid in', v: 'XOFC · convertible to CFA francs 1 for 1' }] } });
+        const bal = Object.assign({}, s.bal); bal.XOF += e.pay;
+        const tx = this.addTx(s.tx, 'Claim paid · crop cover', 'Just now · ' + e.name.toLowerCase() + ', from the insurer', e.pay, 'XOF');
+        this.setState({ bal: bal, tx: tx, screen: 'done', done: { title: 'Claim paid', sub: this.fmt(e.pay, 'XOF') + ' is in your account.', lines: [{ k: 'Event', v: e.name }, { k: 'Reference', v: 'CLM-2027-0412' }, { k: 'Agent check', v: 'Confirmed (shortened for the demo)' }, { k: 'Paid from', v: "The insurer's reserves, never your balance" }] } });
       },
+
+      // Amount screen
       back: () => this.go(scr === 'claim' ? 'cover' : (s.from || 'home')),
       amtTitle: s.mode === 'send' ? 'Send to ' + r.name.split(' ')[0] : s.mode === 'invest' ? 'Invest in ' + (s.invProduct === 'crypto' ? 'crypto basket' : this.PROD[s.invProduct].name) : titles[s.mode],
-      isEx: s.mode === 'exchange', isSend: s.mode === 'send', isInv: s.mode === 'invest', isCash: s.mode === 'cash',
+      amtSub: s.mode === 'send' ? r.sub : (subs[s.mode] || ''),
+      isEx: s.mode === 'exchange', isTop: s.mode === 'topup', isInv: s.mode === 'invest', isReq: s.mode === 'request',
+      topChips: this.chips(Object.keys(this.TOP).map((k) => [k, this.TOP[k].chip]), s.topSrc, (v) => this.setState({ topSrc: v, amt: '' })),
       exFrom: s.exFrom + ' · ' + C[s.exFrom].name, exTo: s.exTo + ' · ' + C[s.exTo].name,
       cycleFrom: () => this.cycle('exFrom'), cycleTo: () => this.cycle('exTo'),
       swap: () => this.setState({ exFrom: s.exTo, exTo: s.exFrom, amt: '' }),
-      rcpName: r.name, rcpSub: r.sub, rcpInitials: r.initials, rcpBg: r.bg,
       amtDisplay: amtText, amtSize: amtText.length > 13 ? '30px' : '38px',
-      balLine: s.mode === 'request' ? 'Lands as XOFC, convertible to francs' : s.mode === 'saveOut' ? 'In savings ' + this.fmt(s.sav[amtCur], amtCur) : 'Balance ' + this.fmt(s.bal[amtCur], amtCur),
+      balLine: s.mode === 'request' ? 'Lands in your account as CFA francs' : s.mode === 'saveOut' ? 'In savings ' + this.fmt(s.sav[amtCur], amtCur) : (s.mode === 'topup' && s.topSrc === 'momo') ? 'Mobile money wallet' : 'Balance ' + this.fmt(s.bal[amtCur], amtCur),
       quote: q.lines, err: q.err,
       keys: keyList.map((k) => ({ k: k === 'del' ? '⌫' : k, aria: k === 'del' ? 'Delete' : k === '.' ? 'Decimal point' : k, press: () => this.press(k) })),
       cannot: !q.ok, ctaOpacity: q.ok ? 1 : 0.4, ctaLabel: ctas[s.mode], confirm: () => this.confirm(),
-      doneTitle: d.title, doneSub: d.sub, doneLines: d.lines, hasCode: !!d.code, doneCode: d.code || '', hasConvert: !!d.convert, hasNote: !!d.note, doneNote: d.note || '', hasSms: !!d.sms, doneSms: d.sms || '', doneSmsTo: d.smsTo || 'SMS sent to Rakoto, with an invite to join',
-      convertLabel: d.convTo === 'XOFC' ? 'Convert CFA francs to XOFC' : 'Convert XOFC to CFA francs',
-      convertNow: () => this.startAmount('exchange', d.convTo === 'XOFC' ? { exFrom: 'XOF', exTo: 'XOFC', from: 'home' } : { exFrom: 'XOFC', exTo: 'XOF', from: 'home' })
+      doneTitle: d.title, doneSub: d.sub, doneLines: d.lines, hasCode: !!d.code, doneCode: d.code || '', hasNote: !!d.note, doneNote: d.note || '', hasSms: !!d.sms, doneSms: d.sms || '', doneSmsTo: d.smsTo || 'SMS sent to Rakoto, with an invite to join',
+      hasNext: !!d.next, doneNextLabel: d.nextLabel || '', doneNext: () => this.go(d.next || 'home')
     };
   }
 }
